@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://peterkuo.github.io/big-two/sitemap.xml
