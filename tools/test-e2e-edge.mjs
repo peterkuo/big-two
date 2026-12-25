@@ -155,8 +155,19 @@ try {
   assert.doesNotMatch(dInfo.fwdText, /重做/);
   assert.equal(dInfo.moreAppsHref, 'https://peterkuo.github.io/webApps/');
 
-  // Toggle Evaluation panel ("◎ 評估")
-  await desk.client.eval(`document.getElementById('evalToggleBtn').click()`);
+  // Toggle Evaluation panel ("◎ 評估") & check Card Tracker 52-card matrix + 4-player history
+  await desk.client.eval(`document.getElementById('sideTabTracker').click()`);
+  await wait(150);
+  const trackerDesk = await desk.client.eval(`({
+    cells: document.querySelectorAll('#deckMatrix .dm-cell').length,
+    seats: document.querySelectorAll('#playerPlayedList .played-seat-card').length,
+    summary: document.getElementById('trackerSummary')?.textContent || ''
+  })`);
+  assert.equal(trackerDesk.cells, 52, 'Deck tracker matrix must render all 52 cards');
+  assert.equal(trackerDesk.seats, 4, 'Player played list must render all 4 players');
+  assert.ok(trackerDesk.summary.length > 0, 'Tracker summary must be populated');
+
+  await desk.client.eval(`document.getElementById('sideTabEval').click(); document.getElementById('evalToggleBtn').click()`);
   await wait(300);
   const evalHtml = await desk.client.eval(`document.getElementById('evalBody').textContent`);
   assert.ok(evalHtml.length > 10, 'Eval panel should populate');
@@ -218,12 +229,18 @@ try {
   const mOverflow0 = await mob.client.eval(`document.documentElement.scrollWidth - window.innerWidth`);
   assert.ok(mOverflow0 <= 0, `Mobile table horizontal overflow: ${mOverflow0}px`);
 
-  // Select 2 cards, switch Record -> Eval -> Table, verify selection preserved!
+  // Select 2 cards, switch Tracker -> Record -> Eval -> Table, verify selection preserved & 0px overflow!
   await mob.client.eval(`const bs = document.querySelectorAll('#playerHand .card-btn'); bs[0].click(); bs[1].click();`);
   await wait(120);
   const selBefore = await mob.client.eval(`window.BigTwoApp.getState().selected`);
   assert.equal(selBefore.length, 2);
 
+  await mob.client.eval(`document.getElementById('tabTracker').click()`);
+  await wait(150);
+  assert.ok((await mob.client.eval(`document.documentElement.scrollWidth - window.innerWidth`)) <= 0, 'Mobile tracker tab overflow');
+  assert.equal(await mob.client.eval(`document.querySelectorAll('#deckMatrix .dm-cell').length`), 52);
+  await mob.client.eval(`document.getElementById('trackerSortBtn').click()`);
+  await wait(80);
   await mob.client.eval(`document.getElementById('tabRecord').click()`);
   await wait(150);
   assert.ok((await mob.client.eval(`document.documentElement.scrollWidth - window.innerWidth`)) <= 0, 'Mobile record tab overflow');

@@ -155,9 +155,9 @@
         </div>
       </section>
 
-      <!-- Right Column: Controls, Scoreboard, Record & Evaluation -->
-      <aside class="pane-side">
-        <!-- Primary Game Toolbar (Always visible on desktop; accessible from Record/Table on mobile) -->
+      <!-- Right Column: Controls, Scoreboard, Side Tabs (Tracker / Record / Eval) -->
+      <aside id="paneSide" class="pane-side" data-side-tab="tracker">
+        <!-- Primary Game Toolbar -->
         <div class="side-toolbar">
           <div class="undo-group">
             <button id="undoBtn" type="button" class="tool-btn" data-text="undo">↶ Undo</button>
@@ -169,16 +169,46 @@
           <button id="modeBtn" type="button" class="tool-btn" aria-haspopup="dialog" data-text="modeMenu">☰ Mode</button>
         </div>
 
-        <!-- Scoreboard + Play Record Panel -->
-        <section class="side-card panel-record" aria-label="Scoreboard and move record">
+        <!-- Scoreboard (always visible on desktop & Record tab on mobile) -->
+        <section class="side-card panel-score" aria-label="Scoreboard">
           <div class="card-head">
             <h2 data-text="scoreboard">Scoreboard</h2>
             <button id="resetScoreBtn" type="button" class="mini-btn" data-text="resetScores">Reset</button>
           </div>
           <div id="scoreboardGrid" class="scoreboard-grid"></div>
           <div class="score-scope-note" id="scoreScopeNote"></div>
+        </section>
 
-          <div class="card-head record-head">
+        <!-- Desktop Side-Pane Tab Bar -->
+        <div class="side-tabs" role="tablist" aria-label="Assistant panels">
+          <button id="sideTabTracker" type="button" class="side-tab-btn active" role="tab" aria-selected="true" data-side-target="tracker" data-text="tabTracker">Tracker</button>
+          <button id="sideTabRecord" type="button" class="side-tab-btn" role="tab" aria-selected="false" data-side-target="record" data-text="tabRecord">Record</button>
+          <button id="sideTabEval" type="button" class="side-tab-btn" role="tab" aria-selected="false" data-side-target="eval" data-text="tabEval">Eval</button>
+        </div>
+
+        <!-- Card Tracker Assistant Panel -->
+        <section class="side-card panel-tracker" aria-label="Card tracker">
+          <div class="card-head">
+            <h2 data-text="trackerDeckTitle">52-Card Status</h2>
+            <span id="trackerSummary" class="tracker-summary" dir="ltr"></span>
+          </div>
+          <div class="tracker-legend">
+            <span class="lg-item"><i class="lg-dot unseen"></i><span data-text="trackerLegendUnseen">Unseen</span></span>
+            <span class="lg-item" id="trackerLegendMineWrap"><i class="lg-dot mine"></i><span data-text="trackerLegendMine">In hand</span></span>
+            <span class="lg-item"><i class="lg-dot played"></i><span data-text="trackerLegendPlayed">Played</span></span>
+          </div>
+          <div id="deckMatrix" class="deck-matrix" dir="ltr" aria-label="52-card matrix"></div>
+
+          <div class="card-head tracker-subhead">
+            <h2 data-text="trackerByPlayer">Played by Player</h2>
+            <button id="trackerSortBtn" type="button" class="mini-btn" data-text="trackerSortOrder">By Turn</button>
+          </div>
+          <div id="playerPlayedList" class="player-played-list"></div>
+        </section>
+
+        <!-- Play Record Panel -->
+        <section class="side-card panel-record" aria-label="Move record">
+          <div class="card-head">
             <h2 data-text="moveRecord">Move Record</h2>
             <div class="head-actions">
               <button id="ioBtn" type="button" class="mini-btn" aria-haspopup="dialog" data-text="recordIO">Save / Load</button>
@@ -201,9 +231,10 @@
       </aside>
     </main>
 
-    <!-- Mobile Bottom 3 Lightweight Tabs (<= 959px) -->
+    <!-- Mobile Bottom 4 Lightweight Tabs (<= 959px) -->
     <nav class="mobile-tabs" aria-label="View switch">
       <button id="tabTable" type="button" class="tab-btn active" data-tab-target="table" data-text="tabTable">Table</button>
+      <button id="tabTracker" type="button" class="tab-btn" data-tab-target="tracker" data-text="tabTracker">Tracker</button>
       <button id="tabRecord" type="button" class="tab-btn" data-tab-target="record" data-text="tabRecord">Record</button>
       <button id="tabEval" type="button" class="tab-btn" data-tab-target="eval" data-text="tabEval">Eval</button>
     </nav>

@@ -546,8 +546,167 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   min-height: 0;
   min-width: 0;
 }
-.panel-record { flex: 1.2; overflow: hidden; }
-.panel-eval { flex: 1; overflow: auto; }
+.panel-score { flex: 0 0 auto; }
+.panel-tracker, .panel-record, .panel-eval { flex: 1; overflow: auto; }
+.pane-side[data-side-tab="tracker"] .panel-record,
+.pane-side[data-side-tab="tracker"] .panel-eval { display: none; }
+.pane-side[data-side-tab="record"] .panel-tracker,
+.pane-side[data-side-tab="record"] .panel-eval { display: none; }
+.pane-side[data-side-tab="eval"] .panel-tracker,
+.pane-side[data-side-tab="eval"] .panel-record { display: none; }
+
+.side-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.side-tab-btn {
+  min-height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.side-tab-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Tracker Assistant Panel */
+.tracker-summary {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tracker-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.lg-item { display: inline-flex; align-items: center; gap: 4px; }
+.lg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+.lg-dot.unseen { background: #fff; border-color: #2c2a26; }
+.lg-dot.mine { background: #d9eee2; border-color: #2f7a53; }
+.lg-dot.played { background: #e3ded3; border-color: #c2bba8; opacity: 0.55; }
+
+.deck-matrix {
+  display: grid;
+  grid-template-columns: 18px repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.dm-head, .dm-suit, .dm-cell, .dm-rem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.dm-head { color: var(--muted); font-size: 0.66rem; }
+.dm-suit { font-size: 0.85rem; }
+.dm-cell {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.dm-cell.unseen {
+  border-color: #9e9684;
+  background: #ffffff;
+}
+.dm-cell.unseen.high-card {
+  border-color: #2c2a26;
+  box-shadow: inset 0 0 0 1px rgba(44, 42, 38, 0.25);
+}
+.dm-cell.mine {
+  background: #d9eee2;
+  border-color: #387556;
+}
+.dm-cell.played {
+  background: #eae5d9;
+  border-color: #ddd6c7;
+  opacity: 0.34;
+  text-decoration: line-through;
+}
+.dm-rem {
+  font-size: 0.66rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+.dm-rem.zero { opacity: 0.35; }
+.dm-rem.hot { color: #b83227; font-weight: 800; }
+
+.tracker-subhead { margin-top: 2px; }
+.player-played-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.played-seat-card {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.played-seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.76rem;
+  margin-bottom: 4px;
+}
+.played-seat-meta { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.played-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.played-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.played-card-tok {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.played-empty { font-size: 0.72rem; color: var(--muted); font-style: italic; }
 .card-head {
   display: flex;
   align-items: center;
@@ -769,7 +928,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   flex-shrink: 0;
   border-top: 1px solid var(--line);
   background: var(--surface);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .tab-btn {
   min-height: 46px;
@@ -1047,17 +1206,35 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     gap: 0;
   }
   .pane-side { display: none; }
+  .side-tabs { display: none; }
   .workspace[data-tab="table"] .pane-table { display: flex; }
+  .workspace[data-tab="tracker"] .pane-table,
   .workspace[data-tab="record"] .pane-table,
   .workspace[data-tab="eval"] .pane-table { display: none; }
 
+  .workspace[data-tab="tracker"] .pane-side,
   .workspace[data-tab="record"] .pane-side,
   .workspace[data-tab="eval"] .pane-side {
     display: flex;
     overflow-y: auto;
   }
-  .workspace[data-tab="record"] .panel-eval { display: none; }
-  .workspace[data-tab="eval"] .panel-record { display: none; }
+  .workspace[data-tab="tracker"] .panel-score,
+  .workspace[data-tab="tracker"] .panel-record,
+  .workspace[data-tab="tracker"] .panel-eval { display: none !important; }
+  .workspace[data-tab="tracker"] .panel-tracker { display: flex !important; }
+
+  .workspace[data-tab="record"] .panel-tracker,
+  .workspace[data-tab="record"] .panel-eval { display: none !important; }
+  .workspace[data-tab="record"] .panel-score,
+  .workspace[data-tab="record"] .panel-record { display: flex !important; }
+
+  .workspace[data-tab="eval"] .panel-score,
+  .workspace[data-tab="eval"] .panel-tracker,
+  .workspace[data-tab="eval"] .panel-record { display: none !important; }
+  .workspace[data-tab="eval"] .panel-eval { display: flex !important; }
+
+  .deck-matrix { grid-template-columns: 15px repeat(13, minmax(0, 1fr)); gap: 1px; }
+  .dm-head, .dm-suit, .dm-cell, .dm-rem { font-size: 0.64rem; min-height: 22px; }
 
   .mobile-tabs { display: grid; }
 
@@ -1232,9 +1409,9 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
         </div>
       </section>
 
-      <!-- Right Column: Controls, Scoreboard, Record & Evaluation -->
-      <aside class="pane-side">
-        <!-- Primary Game Toolbar (Always visible on desktop; accessible from Record/Table on mobile) -->
+      <!-- Right Column: Controls, Scoreboard, Side Tabs (Tracker / Record / Eval) -->
+      <aside id="paneSide" class="pane-side" data-side-tab="tracker">
+        <!-- Primary Game Toolbar -->
         <div class="side-toolbar">
           <div class="undo-group">
             <button id="undoBtn" type="button" class="tool-btn" data-text="undo">↶ Undo</button>
@@ -1246,16 +1423,46 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           <button id="modeBtn" type="button" class="tool-btn" aria-haspopup="dialog" data-text="modeMenu">☰ Mode</button>
         </div>
 
-        <!-- Scoreboard + Play Record Panel -->
-        <section class="side-card panel-record" aria-label="Scoreboard and move record">
+        <!-- Scoreboard (always visible on desktop & Record tab on mobile) -->
+        <section class="side-card panel-score" aria-label="Scoreboard">
           <div class="card-head">
             <h2 data-text="scoreboard">Scoreboard</h2>
             <button id="resetScoreBtn" type="button" class="mini-btn" data-text="resetScores">Reset</button>
           </div>
           <div id="scoreboardGrid" class="scoreboard-grid"></div>
           <div class="score-scope-note" id="scoreScopeNote"></div>
+        </section>
 
-          <div class="card-head record-head">
+        <!-- Desktop Side-Pane Tab Bar -->
+        <div class="side-tabs" role="tablist" aria-label="Assistant panels">
+          <button id="sideTabTracker" type="button" class="side-tab-btn active" role="tab" aria-selected="true" data-side-target="tracker" data-text="tabTracker">Tracker</button>
+          <button id="sideTabRecord" type="button" class="side-tab-btn" role="tab" aria-selected="false" data-side-target="record" data-text="tabRecord">Record</button>
+          <button id="sideTabEval" type="button" class="side-tab-btn" role="tab" aria-selected="false" data-side-target="eval" data-text="tabEval">Eval</button>
+        </div>
+
+        <!-- Card Tracker Assistant Panel -->
+        <section class="side-card panel-tracker" aria-label="Card tracker">
+          <div class="card-head">
+            <h2 data-text="trackerDeckTitle">52-Card Status</h2>
+            <span id="trackerSummary" class="tracker-summary" dir="ltr"></span>
+          </div>
+          <div class="tracker-legend">
+            <span class="lg-item"><i class="lg-dot unseen"></i><span data-text="trackerLegendUnseen">Unseen</span></span>
+            <span class="lg-item" id="trackerLegendMineWrap"><i class="lg-dot mine"></i><span data-text="trackerLegendMine">In hand</span></span>
+            <span class="lg-item"><i class="lg-dot played"></i><span data-text="trackerLegendPlayed">Played</span></span>
+          </div>
+          <div id="deckMatrix" class="deck-matrix" dir="ltr" aria-label="52-card matrix"></div>
+
+          <div class="card-head tracker-subhead">
+            <h2 data-text="trackerByPlayer">Played by Player</h2>
+            <button id="trackerSortBtn" type="button" class="mini-btn" data-text="trackerSortOrder">By Turn</button>
+          </div>
+          <div id="playerPlayedList" class="player-played-list"></div>
+        </section>
+
+        <!-- Play Record Panel -->
+        <section class="side-card panel-record" aria-label="Move record">
+          <div class="card-head">
             <h2 data-text="moveRecord">Move Record</h2>
             <div class="head-actions">
               <button id="ioBtn" type="button" class="mini-btn" aria-haspopup="dialog" data-text="recordIO">Save / Load</button>
@@ -1278,9 +1485,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       </aside>
     </main>
 
-    <!-- Mobile Bottom 3 Lightweight Tabs (<= 959px) -->
+    <!-- Mobile Bottom 4 Lightweight Tabs (<= 959px) -->
     <nav class="mobile-tabs" aria-label="View switch">
       <button id="tabTable" type="button" class="tab-btn active" data-tab-target="table" data-text="tabTable">Table</button>
+      <button id="tabTracker" type="button" class="tab-btn" data-tab-target="tracker" data-text="tabTracker">Tracker</button>
       <button id="tabRecord" type="button" class="tab-btn" data-tab-target="record" data-text="tabRecord">Record</button>
       <button id="tabEval" type="button" class="tab-btn" data-tab-target="eval" data-text="tabEval">Eval</button>
     </nav>
@@ -1551,7 +1759,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1625,8 +1833,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Table",
+    "tabTracker": "Tracker",
     "tabRecord": "Record",
     "tabEval": "Eval",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "You",
     "west": "West",
     "north": "North",
@@ -1856,8 +2076,20 @@ const messages = {
     "evalTwosLeft": "未出 2：{n} 張",
     "evalRemaining": "剩餘未出牌張",
     "tabTable": "牌桌",
+    "tabTracker": "記牌",
     "tabRecord": "紀錄",
     "tabEval": "評估",
+    "trackerDeckTitle": "整副 52 張牌況",
+    "trackerByPlayer": "各家已出牌",
+    "trackerSortOrder": "依順序",
+    "trackerSortRank": "依大小",
+    "trackerLegendUnseen": "場外未出",
+    "trackerLegendMine": "自己手牌",
+    "trackerLegendPlayed": "已出過",
+    "trackerStats": "已出 {p} · 自己 {m} · 場外剩 {u}",
+    "trackerStatsPublic": "已出 {p} · 場上剩 {u}",
+    "trackerNoneYet": "尚未出牌",
+    "trackerPlayedCount": "已出 {p} · 剩 {l} 張",
     "you": "你",
     "west": "西家",
     "north": "北家",
@@ -2087,8 +2319,20 @@ const messages = {
     "evalTwosLeft": "未出 2：{n} 张",
     "evalRemaining": "剩余未出牌",
     "tabTable": "牌桌",
+    "tabTracker": "记牌",
     "tabRecord": "记录",
     "tabEval": "评估",
+    "trackerDeckTitle": "整副 52 张牌况",
+    "trackerByPlayer": "各家已出牌",
+    "trackerSortOrder": "按顺序",
+    "trackerSortRank": "按大小",
+    "trackerLegendUnseen": "场外未出",
+    "trackerLegendMine": "自己手牌",
+    "trackerLegendPlayed": "已出过",
+    "trackerStats": "已出 {p} · 自己 {m} · 场外剩 {u}",
+    "trackerStatsPublic": "已出 {p} · 场上剩 {u}",
+    "trackerNoneYet": "尚未出牌",
+    "trackerPlayedCount": "已出 {p} · 剩 {l} 张",
     "you": "你",
     "west": "西家",
     "north": "北家",
@@ -2318,8 +2562,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "テーブル",
+    "tabTracker": "カウンタ",
     "tabRecord": "履歴",
     "tabEval": "評価",
+    "trackerDeckTitle": "52枚カード状況",
+    "trackerByPlayer": "各プレイヤーの既出カード",
+    "trackerSortOrder": "順番別",
+    "trackerSortRank": "強さ順",
+    "trackerLegendUnseen": "未出",
+    "trackerLegendMine": "手札",
+    "trackerLegendPlayed": "既出",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "まだ出ていません",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "あなた",
     "west": "西",
     "north": "北",
@@ -2549,8 +2805,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "테이블",
+    "tabTracker": "카운팅",
     "tabRecord": "기록",
     "tabEval": "평가",
+    "trackerDeckTitle": "52장 카드 현황",
+    "trackerByPlayer": "플레이어별 낸 카드",
+    "trackerSortOrder": "순서순",
+    "trackerSortRank": "크기순",
+    "trackerLegendUnseen": "남은 카드",
+    "trackerLegendMine": "내 패",
+    "trackerLegendPlayed": "낸 카드",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "아직 없음",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "나",
     "west": "서",
     "north": "북",
@@ -2780,8 +3048,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Mesa",
+    "tabTracker": "Cartas",
     "tabRecord": "Registro",
     "tabEval": "Eval",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Tú",
     "west": "West",
     "north": "North",
@@ -3011,8 +3291,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Mesa",
+    "tabTracker": "Cartas",
     "tabRecord": "Registro",
     "tabEval": "Aval",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Você",
     "west": "West",
     "north": "North",
@@ -3242,8 +3534,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Table",
+    "tabTracker": "Suivi",
     "tabRecord": "Historique",
     "tabEval": "Éval",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Vous",
     "west": "West",
     "north": "North",
@@ -3473,8 +3777,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Tisch",
+    "tabTracker": "Karten",
     "tabRecord": "Protokoll",
     "tabEval": "Analyse",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Du",
     "west": "West",
     "north": "North",
@@ -3704,8 +4020,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Tavolo",
+    "tabTracker": "Carte",
     "tabRecord": "Cronologia",
     "tabEval": "Valuta",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Tu",
     "west": "West",
     "north": "North",
@@ -3935,8 +4263,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Стол",
+    "tabTracker": "Учёт",
     "tabRecord": "История",
     "tabEval": "Оценка",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Вы",
     "west": "West",
     "north": "North",
@@ -4166,8 +4506,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Masa",
+    "tabTracker": "Takip",
     "tabRecord": "Kayıt",
     "tabEval": "Analiz",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Sen",
     "west": "West",
     "north": "North",
@@ -4397,8 +4749,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "الطاولة",
+    "tabTracker": "تتبع",
     "tabRecord": "السجل",
     "tabEval": "تقييم",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "أنت",
     "west": "West",
     "north": "North",
@@ -4628,8 +4992,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "टेबल",
+    "tabTracker": "ट्रैकर",
     "tabRecord": "रिकॉर्ड",
     "tabEval": "मूल्यांकन",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "आप",
     "west": "West",
     "north": "North",
@@ -4859,8 +5235,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "টেবিল",
+    "tabTracker": "ট্র্যাকার",
     "tabRecord": "রেকর্ড",
     "tabEval": "মূল্যায়ন",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "আপনি",
     "west": "West",
     "north": "North",
@@ -5090,8 +5478,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Meja",
+    "tabTracker": "Lacak",
     "tabRecord": "Catatan",
     "tabEval": "Eval",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Anda",
     "west": "West",
     "north": "North",
@@ -5321,8 +5721,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "Bàn",
+    "tabTracker": "Nhớ bài",
     "tabRecord": "Lịch sử",
     "tabEval": "Đánh giá",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "Bạn",
     "west": "West",
     "north": "North",
@@ -5552,8 +5964,20 @@ const messages = {
     "evalTwosLeft": "Unseen 2s: {n}",
     "evalRemaining": "Unseen Cards",
     "tabTable": "โต๊ะ",
+    "tabTracker": "นับไพ่",
     "tabRecord": "บันทึก",
     "tabEval": "ประเมิน",
+    "trackerDeckTitle": "52-Card Status",
+    "trackerByPlayer": "Played by Player",
+    "trackerSortOrder": "By Turn",
+    "trackerSortRank": "By Rank",
+    "trackerLegendUnseen": "Unseen",
+    "trackerLegendMine": "In hand",
+    "trackerLegendPlayed": "Played",
+    "trackerStats": "Played {p} · Hand {m} · Out {u}",
+    "trackerStatsPublic": "Played {p} · Remaining {u}",
+    "trackerNoneYet": "No cards played yet",
+    "trackerPlayedCount": "Played {p} · Left {l}",
     "you": "คุณ",
     "west": "West",
     "north": "North",
@@ -8807,6 +9231,7 @@ if (typeof module !== 'undefined' && module.exports) {
     felt: 'pine',
     fourColor: false,
     sortMode: 'rank',
+    trackerSort: 'order',
     aiLevel: 3,
     evalOn: false,
     soloScores: [0, 0, 0, 0],
@@ -8870,6 +9295,7 @@ if (typeof module !== 'undefined' && module.exports) {
   let aiTimer = null;
   let toastTimer = null;
   let activeTab = 'table';
+  let activeSideTab = 'tracker';
   let curtainLocked = false;
   let pendingUndoFrom = null;
   let reviewOverlayHidden = false;
@@ -9005,6 +9431,8 @@ if (typeof module !== 'undefined' && module.exports) {
     // Update sort button label dynamically
     const sortBtn = $('sortBtn');
     if (sortBtn) sortBtn.textContent = prefs.sortMode === 'suit' ? t('sortSuit') : t('sortRank');
+    const trSortBtn = $('trackerSortBtn');
+    if (trSortBtn) trSortBtn.textContent = prefs.trackerSort === 'rank' ? t('trackerSortRank') : t('trackerSortOrder');
 
     // Sync seat names to locale defaults if unmodified
     if (gameState && playMode !== 'p2p') {
@@ -9347,6 +9775,7 @@ if (typeof module !== 'undefined' && module.exports) {
     renderPuzzleBanner();
     renderHand();
     renderScoreboard();
+    renderTracker();
     renderLog();
     renderEval();
     renderResultOverlay();
@@ -9563,6 +9992,145 @@ if (typeof module !== 'undefined' && module.exports) {
     $('scoreScopeNote').textContent = isMultiScoreMode() ? t('scoreMulti') : t('scoreSolo');
   }
 
+  // Card Tracker Assistant ("記牌輔助頁") — strictly uses public played history + own hand (never opponents' hidden cards)
+  function renderTracker() {
+    const matrixEl = $('deckMatrix');
+    const sumEl = $('trackerSummary');
+    const listEl = $('playerPlayedList');
+    const mineLegendWrap = $('trackerLegendMineWrap');
+    if (!matrixEl || !listEl || !gameState) return;
+
+    const playedSet = new Set(gameState.playedCards || []);
+    const showMine = !isSpectator && !curtainLocked && gameState.hands[viewingSeat];
+    const mySet = new Set(showMine ? gameState.hands[viewingSeat] : []);
+    if (mineLegendWrap) mineLegendWrap.hidden = !showMine;
+
+    const playedCount = playedSet.size;
+    const myCount = mySet.size;
+    const unseenCount = Math.max(0, 52 - playedCount - myCount);
+    if (sumEl) {
+      sumEl.textContent = showMine
+        ? t('trackerStats', { p: playedCount, m: myCount, u: unseenCount })
+        : t('trackerStatsPublic', { p: playedCount, u: Math.max(0, 52 - playedCount) });
+    }
+
+    // 1. 52-card 4 suits x 13 ranks matrix (2 A K Q J 10 9 8 7 6 5 4 3)
+    const faceOrder = [1, 0, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]; // 2, A, K..3
+    const suitOrder = [3, 2, 1, 0]; // ♠ ♥ ♦ ♣
+    matrixEl.replaceChildren();
+
+    // Header row
+    const corner = document.createElement('div');
+    corner.className = 'dm-head';
+    matrixEl.append(corner);
+    for (const f of faceOrder) {
+      const hd = document.createElement('div');
+      hd.className = 'dm-head';
+      hd.textContent = PC.FACE_LABELS[f];
+      matrixEl.append(hd);
+    }
+
+    // 4 Suit rows
+    const unseenByFace = new Array(13).fill(0);
+    for (const s of suitOrder) {
+      const sc = PC.suitColor(s, prefs.fourColor);
+      const sl = document.createElement('div');
+      sl.className = 'dm-suit';
+      sl.style.color = sc;
+      sl.textContent = PC.SUIT_SYMBOLS[s];
+      matrixEl.append(sl);
+
+      for (const f of faceOrder) {
+        const id = PC.makeCard(s, f);
+        const isPlayed = playedSet.has(id);
+        const isMine = !isPlayed && mySet.has(id);
+        if (!isPlayed && !isMine) unseenByFace[f]++;
+        const cell = document.createElement('div');
+        cell.className = 'dm-cell ' + (isPlayed ? 'played' : isMine ? 'mine' : 'unseen');
+        if (!isPlayed && !isMine && (f === 1 || f === 0)) cell.classList.add('high-card');
+        cell.style.color = sc;
+        cell.textContent = PC.FACE_LABELS[f];
+        cell.title = PC.cardLabel(id);
+        matrixEl.append(cell);
+      }
+    }
+
+    // Remaining unseen count row
+    const remCorner = document.createElement('div');
+    remCorner.className = 'dm-rem';
+    remCorner.textContent = '#';
+    matrixEl.append(remCorner);
+    for (const f of faceOrder) {
+      const cnt = unseenByFace[f];
+      const rc = document.createElement('div');
+      rc.className = 'dm-rem' + (cnt === 0 ? ' zero' : cnt === 4 ? ' hot' : '');
+      rc.textContent = String(cnt);
+      matrixEl.append(rc);
+    }
+
+    // 2. Played cards grouped by each of the 4 players
+    const perSeatPlays = [[], [], [], []];
+    for (const h of (gameState.history || [])) {
+      if (h.action === 'play' && Array.isArray(h.cards) && h.cards.length) {
+        perSeatPlays[h.seat].push(h.cards.slice());
+      }
+    }
+
+    const trSortBtn = $('trackerSortBtn');
+    if (trSortBtn) trSortBtn.textContent = prefs.trackerSort === 'rank' ? t('trackerSortRank') : t('trackerSortOrder');
+
+    listEl.replaceChildren();
+    for (let rel = 0; rel < 4; rel++) {
+      const seat = isSpectator ? rel : (viewingSeat + rel) % 4;
+      const plays = perSeatPlays[seat];
+      const flatCards = plays.flat();
+      const cardBox = document.createElement('div');
+      cardBox.className = 'played-seat-card';
+
+      const head = document.createElement('div');
+      head.className = 'played-seat-head';
+      const nm = document.createElement('strong');
+      nm.textContent = gameState.seatNames[seat];
+      const meta = document.createElement('span');
+      meta.className = 'played-seat-meta';
+      meta.textContent = t('trackerPlayedCount', { p: flatCards.length, l: gameState.hands[seat].length });
+      head.append(nm, meta);
+      cardBox.append(head);
+
+      const body = document.createElement('div');
+      body.className = 'played-groups';
+      if (!flatCards.length) {
+        const em = document.createElement('span');
+        em.className = 'played-empty';
+        em.textContent = t('trackerNoneYet');
+        body.append(em);
+      } else if (prefs.trackerSort === 'rank') {
+        const sorted = Core.sortCards(flatCards, gameState.rules, 'rank').reverse();
+        for (const id of sorted) {
+          const sp = document.createElement('span');
+          sp.className = 'played-card-tok';
+          sp.style.color = PC.suitColor(PC.suitOf(id), prefs.fourColor);
+          sp.textContent = formatPlainCard(id);
+          body.append(sp);
+        }
+      } else {
+        for (const grp of plays) {
+          const chip = document.createElement('span');
+          chip.className = 'played-group-chip';
+          for (const id of grp) {
+            const sp = document.createElement('span');
+            sp.style.color = PC.suitColor(PC.suitOf(id), prefs.fourColor);
+            sp.textContent = formatPlainCard(id);
+            chip.append(sp);
+          }
+          body.append(chip);
+        }
+      }
+      cardBox.append(body);
+      listEl.append(cardBox);
+    }
+  }
+
   function renderLog() {
     const log = $('moveLog');
     log.replaceChildren();
@@ -9773,7 +10341,19 @@ if (typeof module !== 'undefined' && module.exports) {
     for (const btn of document.querySelectorAll('.tab-btn')) {
       btn.classList.toggle('active', btn.dataset.tabTarget === tab);
     }
+    if (tab !== 'table') setSideTab(tab);
     // Note: selectedCards is NEVER cleared when switching tabs!
+  }
+
+  function setSideTab(tab) {
+    activeSideTab = tab;
+    const ps = $('paneSide');
+    if (ps) ps.dataset.sideTab = tab;
+    for (const btn of document.querySelectorAll('.side-tab-btn')) {
+      const on = btn.dataset.sideTarget === tab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    }
   }
 
   // ---- Mode & Rules Modal Helpers ----
@@ -10273,10 +10853,18 @@ if (typeof module !== 'undefined' && module.exports) {
       if (pz) showToast(t(pz.hintKey));
     };
 
-    // Mobile tabs
+    // Mobile tabs & Desktop side tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.onclick = () => setActiveTab(btn.dataset.tabTarget);
     });
+    document.querySelectorAll('.side-tab-btn').forEach(btn => {
+      btn.onclick = () => setSideTab(btn.dataset.sideTarget);
+    });
+    $('trackerSortBtn').onclick = () => {
+      prefs.trackerSort = prefs.trackerSort === 'rank' ? 'order' : 'rank';
+      savePrefs();
+      renderTracker();
+    };
 
     // Pass-and-Play Curtain
     $('curtainRevealBtn').onclick = () => {
@@ -10398,6 +10986,7 @@ if (typeof module !== 'undefined' && module.exports) {
         applyAppearance();
         renderHand();
         renderCenter();
+        renderTracker();
       };
     }
 

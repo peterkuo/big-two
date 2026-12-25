@@ -31,8 +31,7 @@ node tools/calibrate-levels.mjs --deals 48
 node tools/test-e2e-edge.mjs
 ```
 
-## 狀態（v001 驗收通過，準備發布）
-- `verify.mjs`：16/16 PASS。
-- 6 道品質驗收：全部 PASS（詳見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)），含 12/12 Mutation KILLED、Duplicate L1–L6 校準零倒掛／零非法／零抖動／P95 ≤ 74.6ms、Edge 無頭雙視窗 E2E 0 Error 與 0px 溢出。
-- 已修復實機發現 Bug：`renderEval()` 與 `refreshEval()` 在局末 `phase === 'ended'` 且開啟評估時的互遞迴 `Maximum call stack size exceeded`。
+## 狀態（v002 記牌輔助頁驗收中／發布）
+- `v002` 新增「記牌輔助頁」（整副 52 張 4×13 矩陣＋4 家各別出牌紀錄／順序與大小切換；桌機右欄分頁、手機底部 4 輕分頁）。
+- `v001` 已透過 6 道品質驗收並封存進 `history/v001.html`。
 - 待實機人工驗證：iPhone/Android 實體機安裝／頂端安全區、公網跨網路 NAT WebRTC 連線。

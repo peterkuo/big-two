@@ -27,6 +27,7 @@
     felt: 'pine',
     fourColor: false,
     sortMode: 'rank',
+    trackerSort: 'order',
     aiLevel: 3,
     evalOn: false,
     soloScores: [0, 0, 0, 0],
@@ -90,6 +91,7 @@
   let aiTimer = null;
   let toastTimer = null;
   let activeTab = 'table';
+  let activeSideTab = 'tracker';
   let curtainLocked = false;
   let pendingUndoFrom = null;
   let reviewOverlayHidden = false;
@@ -225,6 +227,8 @@
     // Update sort button label dynamically
     const sortBtn = $('sortBtn');
     if (sortBtn) sortBtn.textContent = prefs.sortMode === 'suit' ? t('sortSuit') : t('sortRank');
+    const trSortBtn = $('trackerSortBtn');
+    if (trSortBtn) trSortBtn.textContent = prefs.trackerSort === 'rank' ? t('trackerSortRank') : t('trackerSortOrder');
 
     // Sync seat names to locale defaults if unmodified
     if (gameState && playMode !== 'p2p') {
@@ -567,6 +571,7 @@
     renderPuzzleBanner();
     renderHand();
     renderScoreboard();
+    renderTracker();
     renderLog();
     renderEval();
     renderResultOverlay();
@@ -783,6 +788,145 @@
     $('scoreScopeNote').textContent = isMultiScoreMode() ? t('scoreMulti') : t('scoreSolo');
   }
 
+  // Card Tracker Assistant ("記牌輔助頁") — strictly uses public played history + own hand (never opponents' hidden cards)
+  function renderTracker() {
+    const matrixEl = $('deckMatrix');
+    const sumEl = $('trackerSummary');
+    const listEl = $('playerPlayedList');
+    const mineLegendWrap = $('trackerLegendMineWrap');
+    if (!matrixEl || !listEl || !gameState) return;
+
+    const playedSet = new Set(gameState.playedCards || []);
+    const showMine = !isSpectator && !curtainLocked && gameState.hands[viewingSeat];
+    const mySet = new Set(showMine ? gameState.hands[viewingSeat] : []);
+    if (mineLegendWrap) mineLegendWrap.hidden = !showMine;
+
+    const playedCount = playedSet.size;
+    const myCount = mySet.size;
+    const unseenCount = Math.max(0, 52 - playedCount - myCount);
+    if (sumEl) {
+      sumEl.textContent = showMine
+        ? t('trackerStats', { p: playedCount, m: myCount, u: unseenCount })
+        : t('trackerStatsPublic', { p: playedCount, u: Math.max(0, 52 - playedCount) });
+    }
+
+    // 1. 52-card 4 suits x 13 ranks matrix (2 A K Q J 10 9 8 7 6 5 4 3)
+    const faceOrder = [1, 0, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]; // 2, A, K..3
+    const suitOrder = [3, 2, 1, 0]; // ♠ ♥ ♦ ♣
+    matrixEl.replaceChildren();
+
+    // Header row
+    const corner = document.createElement('div');
+    corner.className = 'dm-head';
+    matrixEl.append(corner);
+    for (const f of faceOrder) {
+      const hd = document.createElement('div');
+      hd.className = 'dm-head';
+      hd.textContent = PC.FACE_LABELS[f];
+      matrixEl.append(hd);
+    }
+
+    // 4 Suit rows
+    const unseenByFace = new Array(13).fill(0);
+    for (const s of suitOrder) {
+      const sc = PC.suitColor(s, prefs.fourColor);
+      const sl = document.createElement('div');
+      sl.className = 'dm-suit';
+      sl.style.color = sc;
+      sl.textContent = PC.SUIT_SYMBOLS[s];
+      matrixEl.append(sl);
+
+      for (const f of faceOrder) {
+        const id = PC.makeCard(s, f);
+        const isPlayed = playedSet.has(id);
+        const isMine = !isPlayed && mySet.has(id);
+        if (!isPlayed && !isMine) unseenByFace[f]++;
+        const cell = document.createElement('div');
+        cell.className = 'dm-cell ' + (isPlayed ? 'played' : isMine ? 'mine' : 'unseen');
+        if (!isPlayed && !isMine && (f === 1 || f === 0)) cell.classList.add('high-card');
+        cell.style.color = sc;
+        cell.textContent = PC.FACE_LABELS[f];
+        cell.title = PC.cardLabel(id);
+        matrixEl.append(cell);
+      }
+    }
+
+    // Remaining unseen count row
+    const remCorner = document.createElement('div');
+    remCorner.className = 'dm-rem';
+    remCorner.textContent = '#';
+    matrixEl.append(remCorner);
+    for (const f of faceOrder) {
+      const cnt = unseenByFace[f];
+      const rc = document.createElement('div');
+      rc.className = 'dm-rem' + (cnt === 0 ? ' zero' : cnt === 4 ? ' hot' : '');
+      rc.textContent = String(cnt);
+      matrixEl.append(rc);
+    }
+
+    // 2. Played cards grouped by each of the 4 players
+    const perSeatPlays = [[], [], [], []];
+    for (const h of (gameState.history || [])) {
+      if (h.action === 'play' && Array.isArray(h.cards) && h.cards.length) {
+        perSeatPlays[h.seat].push(h.cards.slice());
+      }
+    }
+
+    const trSortBtn = $('trackerSortBtn');
+    if (trSortBtn) trSortBtn.textContent = prefs.trackerSort === 'rank' ? t('trackerSortRank') : t('trackerSortOrder');
+
+    listEl.replaceChildren();
+    for (let rel = 0; rel < 4; rel++) {
+      const seat = isSpectator ? rel : (viewingSeat + rel) % 4;
+      const plays = perSeatPlays[seat];
+      const flatCards = plays.flat();
+      const cardBox = document.createElement('div');
+      cardBox.className = 'played-seat-card';
+
+      const head = document.createElement('div');
+      head.className = 'played-seat-head';
+      const nm = document.createElement('strong');
+      nm.textContent = gameState.seatNames[seat];
+      const meta = document.createElement('span');
+      meta.className = 'played-seat-meta';
+      meta.textContent = t('trackerPlayedCount', { p: flatCards.length, l: gameState.hands[seat].length });
+      head.append(nm, meta);
+      cardBox.append(head);
+
+      const body = document.createElement('div');
+      body.className = 'played-groups';
+      if (!flatCards.length) {
+        const em = document.createElement('span');
+        em.className = 'played-empty';
+        em.textContent = t('trackerNoneYet');
+        body.append(em);
+      } else if (prefs.trackerSort === 'rank') {
+        const sorted = Core.sortCards(flatCards, gameState.rules, 'rank').reverse();
+        for (const id of sorted) {
+          const sp = document.createElement('span');
+          sp.className = 'played-card-tok';
+          sp.style.color = PC.suitColor(PC.suitOf(id), prefs.fourColor);
+          sp.textContent = formatPlainCard(id);
+          body.append(sp);
+        }
+      } else {
+        for (const grp of plays) {
+          const chip = document.createElement('span');
+          chip.className = 'played-group-chip';
+          for (const id of grp) {
+            const sp = document.createElement('span');
+            sp.style.color = PC.suitColor(PC.suitOf(id), prefs.fourColor);
+            sp.textContent = formatPlainCard(id);
+            chip.append(sp);
+          }
+          body.append(chip);
+        }
+      }
+      cardBox.append(body);
+      listEl.append(cardBox);
+    }
+  }
+
   function renderLog() {
     const log = $('moveLog');
     log.replaceChildren();
@@ -993,7 +1137,19 @@
     for (const btn of document.querySelectorAll('.tab-btn')) {
       btn.classList.toggle('active', btn.dataset.tabTarget === tab);
     }
+    if (tab !== 'table') setSideTab(tab);
     // Note: selectedCards is NEVER cleared when switching tabs!
+  }
+
+  function setSideTab(tab) {
+    activeSideTab = tab;
+    const ps = $('paneSide');
+    if (ps) ps.dataset.sideTab = tab;
+    for (const btn of document.querySelectorAll('.side-tab-btn')) {
+      const on = btn.dataset.sideTarget === tab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+    }
   }
 
   // ---- Mode & Rules Modal Helpers ----
@@ -1493,10 +1649,18 @@
       if (pz) showToast(t(pz.hintKey));
     };
 
-    // Mobile tabs
+    // Mobile tabs & Desktop side tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.onclick = () => setActiveTab(btn.dataset.tabTarget);
     });
+    document.querySelectorAll('.side-tab-btn').forEach(btn => {
+      btn.onclick = () => setSideTab(btn.dataset.sideTarget);
+    });
+    $('trackerSortBtn').onclick = () => {
+      prefs.trackerSort = prefs.trackerSort === 'rank' ? 'order' : 'rank';
+      savePrefs();
+      renderTracker();
+    };
 
     // Pass-and-Play Curtain
     $('curtainRevealBtn').onclick = () => {
@@ -1618,6 +1782,7 @@
         applyAppearance();
         renderHand();
         renderCenter();
+        renderTracker();
       };
     }
 

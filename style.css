@@ -532,8 +532,167 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   min-height: 0;
   min-width: 0;
 }
-.panel-record { flex: 1.2; overflow: hidden; }
-.panel-eval { flex: 1; overflow: auto; }
+.panel-score { flex: 0 0 auto; }
+.panel-tracker, .panel-record, .panel-eval { flex: 1; overflow: auto; }
+.pane-side[data-side-tab="tracker"] .panel-record,
+.pane-side[data-side-tab="tracker"] .panel-eval { display: none; }
+.pane-side[data-side-tab="record"] .panel-tracker,
+.pane-side[data-side-tab="record"] .panel-eval { display: none; }
+.pane-side[data-side-tab="eval"] .panel-tracker,
+.pane-side[data-side-tab="eval"] .panel-record { display: none; }
+
+.side-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.side-tab-btn {
+  min-height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.side-tab-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Tracker Assistant Panel */
+.tracker-summary {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tracker-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.lg-item { display: inline-flex; align-items: center; gap: 4px; }
+.lg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+.lg-dot.unseen { background: #fff; border-color: #2c2a26; }
+.lg-dot.mine { background: #d9eee2; border-color: #2f7a53; }
+.lg-dot.played { background: #e3ded3; border-color: #c2bba8; opacity: 0.55; }
+
+.deck-matrix {
+  display: grid;
+  grid-template-columns: 18px repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.dm-head, .dm-suit, .dm-cell, .dm-rem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.dm-head { color: var(--muted); font-size: 0.66rem; }
+.dm-suit { font-size: 0.85rem; }
+.dm-cell {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.dm-cell.unseen {
+  border-color: #9e9684;
+  background: #ffffff;
+}
+.dm-cell.unseen.high-card {
+  border-color: #2c2a26;
+  box-shadow: inset 0 0 0 1px rgba(44, 42, 38, 0.25);
+}
+.dm-cell.mine {
+  background: #d9eee2;
+  border-color: #387556;
+}
+.dm-cell.played {
+  background: #eae5d9;
+  border-color: #ddd6c7;
+  opacity: 0.34;
+  text-decoration: line-through;
+}
+.dm-rem {
+  font-size: 0.66rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+.dm-rem.zero { opacity: 0.35; }
+.dm-rem.hot { color: #b83227; font-weight: 800; }
+
+.tracker-subhead { margin-top: 2px; }
+.player-played-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.played-seat-card {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.played-seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.76rem;
+  margin-bottom: 4px;
+}
+.played-seat-meta { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.played-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.played-group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.played-card-tok {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.played-empty { font-size: 0.72rem; color: var(--muted); font-style: italic; }
 .card-head {
   display: flex;
   align-items: center;
@@ -755,7 +914,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   flex-shrink: 0;
   border-top: 1px solid var(--line);
   background: var(--surface);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .tab-btn {
   min-height: 46px;
@@ -1033,17 +1192,35 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     gap: 0;
   }
   .pane-side { display: none; }
+  .side-tabs { display: none; }
   .workspace[data-tab="table"] .pane-table { display: flex; }
+  .workspace[data-tab="tracker"] .pane-table,
   .workspace[data-tab="record"] .pane-table,
   .workspace[data-tab="eval"] .pane-table { display: none; }
 
+  .workspace[data-tab="tracker"] .pane-side,
   .workspace[data-tab="record"] .pane-side,
   .workspace[data-tab="eval"] .pane-side {
     display: flex;
     overflow-y: auto;
   }
-  .workspace[data-tab="record"] .panel-eval { display: none; }
-  .workspace[data-tab="eval"] .panel-record { display: none; }
+  .workspace[data-tab="tracker"] .panel-score,
+  .workspace[data-tab="tracker"] .panel-record,
+  .workspace[data-tab="tracker"] .panel-eval { display: none !important; }
+  .workspace[data-tab="tracker"] .panel-tracker { display: flex !important; }
+
+  .workspace[data-tab="record"] .panel-tracker,
+  .workspace[data-tab="record"] .panel-eval { display: none !important; }
+  .workspace[data-tab="record"] .panel-score,
+  .workspace[data-tab="record"] .panel-record { display: flex !important; }
+
+  .workspace[data-tab="eval"] .panel-score,
+  .workspace[data-tab="eval"] .panel-tracker,
+  .workspace[data-tab="eval"] .panel-record { display: none !important; }
+  .workspace[data-tab="eval"] .panel-eval { display: flex !important; }
+
+  .deck-matrix { grid-template-columns: 15px repeat(13, minmax(0, 1fr)); gap: 1px; }
+  .dm-head, .dm-suit, .dm-cell, .dm-rem { font-size: 0.64rem; min-height: 22px; }
 
   .mobile-tabs { display: grid; }
 
