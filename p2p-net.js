@@ -185,25 +185,30 @@
         this.onStatus('error', msg.type);
         return;
       }
-      if (msg.type === 'OFFER' && msg.src && msg.payload) {
-        if (this.conns.has(msg.src)) return;
-        const pc = this._createPC(msg.src, false);
-        await pc.setRemoteDescription(msg.payload.sdp);
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        this._signal('ANSWER', msg.src, {
-          sdp: pc.localDescription,
-          type: 'data',
-          connectionId: msg.payload.connectionId,
-          browser: 'web'
-        });
-        return;
-      }
-      if (msg.type === 'ANSWER' && msg.src && msg.payload) {
-        const entry = this.conns.get(msg.src);
-        if (entry && entry.pc) {
-          await entry.pc.setRemoteDescription(msg.payload.sdp);
+      try {
+        if (msg.type === 'OFFER' && msg.src && msg.payload) {
+          if (this.conns.has(msg.src)) return;
+          const pc = this._createPC(msg.src, false);
+          await pc.setRemoteDescription(msg.payload.sdp);
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          this._signal('ANSWER', msg.src, {
+            sdp: pc.localDescription,
+            type: 'data',
+            connectionId: msg.payload.connectionId,
+            browser: 'web'
+          });
+          return;
         }
+        if (msg.type === 'ANSWER' && msg.src && msg.payload) {
+          const entry = this.conns.get(msg.src);
+          if (entry && entry.pc) {
+            await entry.pc.setRemoteDescription(msg.payload.sdp);
+          }
+          return;
+        }
+      } catch {
+        this.onStatus('error', 'signal_failed');
         return;
       }
       if (msg.type === 'CANDIDATE' && msg.src && msg.payload && msg.payload.candidate) {

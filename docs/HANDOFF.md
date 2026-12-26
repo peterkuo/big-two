@@ -31,7 +31,14 @@ node tools/calibrate-levels.mjs --deals 48
 node tools/test-e2e-edge.mjs
 ```
 
-## 狀態（v002 記牌輔助頁驗收中／發布）
+## 狀態（v002 記牌輔助頁 ＋ 七點式 QA 穩定性修復與 1,000 局壓測通過）
 - `v002` 新增「記牌輔助頁」（整副 52 張 4×13 矩陣＋4 家各別出牌紀錄／順序與大小切換；桌機右欄分頁、手機底部 4 輕分頁）。
+- `2026-12-26` 完成七點式靜態審查、7 項局部 Diff 修復與 `tools/state-test.mjs` 千局無頭壓測：
+  - `bigtwo-core.js`：新增 `seq`/`controllerEpoch`/`seenReqIds`（上限 200）與 `applyMove` 冪等／亂序／世代防護（且先判 `reqId` 與舊 `seq` 再判 `game_ended`）；新增單一出口 `sanitizeStateForPlayer(st, seat)`（他家 `hand` 全程遮罩 `-1`、終局另放 `showdownHands`）；`importRecord` 補齊跨手牌與 `TABLE:` 重複牌 ID 及非法 `TABLE:` 檢核。
+  - `app.js`：新增集中式 `cleanup()` 與 `controllerEpoch`；修正 `onPeerJoin` 重連／`onPeerLeave` 離席／開新局未清除 `p2pReconnectTimers` 之逾時誤殺 Bug 與 `gameState` 空值防護；補齊 P2P `reqId`/`seq`/`controllerEpoch` 同步與亂序丟棄、`undo_req`/`undo_reply` 角色與 `pendingUndoActive` 防偽、`handleRedo`/solo `handleUndo` AI 續排、同機 `applyUndoStep` 同步 `viewingSeat`、離房與匯入重置 `isSpectator`、客端清除假隨機 `initialHands`。
+  - `p2p-net.js`：`_handleSignal` 之 `OFFER`/`ANSWER` 補 `try/catch` 回報 `signal_failed`。
+  - 驗證結果：`node tools/offline.mjs`、`node tools/state-test.mjs`（`PASS: [big-two] 1000 games, 0 errors`）、`node --test tools/verify.mjs`（16/16）、`stability-lint.mjs`（0 error / 0 warn）、`test-differential.mjs`、`test-properties.mjs`、`test-crypto-p2p.mjs`、`test-mutation.mjs`（12/12 KILLED）全過。
+  - `[KNOWN_BUGS_CANDIDATE]` [終局冪等檢查順序] 致勝最後一步觸發 `phase='ended'` 後遭 Double Submit 或網路重送相同 `reqId` 時，若 `phase !== 'playing'` 檢查排在 `reqId` 冪等與舊 `seq` 丟棄之前，會誤回 `game_ended` 而非冪等回傳 -> 狀態轉移函式必先檢查 `reqId` 冪等與舊 `seq` 丟棄，再檢查 `phase !== 'playing'`。
+  - `[KNOWN_BUGS_CANDIDATE]` [重連逾時計時器殘留] 斷線設定逾時終局／代打計時器後，若玩家於 `onPeerJoin` 重連、主動離席或重開新局時未 `clearTimeout` 該席計時器，重連成功仍會於倒數到期後被誤判逾時終局 -> 必以席位 Map 管理並於重連、離席、新局與 `cleanup()` 清除，且回呼內二次比對 timer 參照與 `controllerEpoch`。
 - `v001` 已透過 6 道品質驗收並封存進 `history/v001.html`。
 - 待實機人工驗證：iPhone/Android 實體機安裝／頂端安全區、公網跨網路 NAT WebRTC 連線。

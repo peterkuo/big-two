@@ -721,7 +721,10 @@
       seatNames: o.seatNames ? o.seatNames.slice() : ['You', 'West', 'North', 'East'],
       assistPolicy: o.assistPolicy || 'off', // 'off' | 'all' | 'seat0' ..
       puzzleId: o.puzzleId || null,
-      cryptoProofVerified: o.cryptoProofVerified || null
+      cryptoProofVerified: o.cryptoProofVerified || null,
+      seq: Number.isInteger(o.seq) && o.seq >= 0 ? o.seq : 0,
+      controllerEpoch: Number.isInteger(o.controllerEpoch) && o.controllerEpoch >= 0 ? o.controllerEpoch : 0,
+      seenReqIds: Array.isArray(o.seenReqIds) ? o.seenReqIds.slice(-200) : []
     };
   }
 
@@ -746,7 +749,10 @@
       seatNames: st.seatNames.slice(),
       assistPolicy: st.assistPolicy,
       puzzleId: st.puzzleId,
-      cryptoProofVerified: st.cryptoProofVerified
+      cryptoProofVerified: st.cryptoProofVerified,
+      seq: st.seq || 0,
+      controllerEpoch: st.controllerEpoch || 0,
+      seenReqIds: Array.isArray(st.seenReqIds) ? st.seenReqIds.slice(-200) : []
     };
   }
 
@@ -777,7 +783,58 @@
     };
   }
 
-  function applyMove(st, seat, rawCards) {
+  // Single-exit network sanitizer: strictly isolates opponent hands, initialHands, and internal reqId tracking.
+  function sanitizeStateForPlayer(st, seat) {
+    const isEnded = st.phase === 'ended';
+    return {
+      rules: Object.assign({}, st.rules),
+      phase: st.phase,
+      roundNo: st.roundNo,
+      turn: st.turn,
+      seq: st.seq || 0,
+      controllerEpoch: st.controllerEpoch || 0,
+      deckCount: 0,
+      mySeat: seat,
+      players: [0, 1, 2, 3].map(s => ({
+        id: s,
+        seat: s,
+        name: st.seatNames[s],
+        seatType: st.seatTypes[s],
+        aiLevel: st.aiLevels[s],
+        score: st.roundScores[s] || 0,
+        handCount: st.hands[s] ? st.hands[s].length : 0,
+        hand: s === seat
+          ? (st.hands[s] ? st.hands[s].slice() : [])
+          : new Array(st.hands[s] ? st.hands[s].length : 0).fill(-1)
+      })),
+      showdownHands: isEnded ? st.hands.map(h => h.slice()) : null,
+      handCounts: st.hands.map(h => h.length),
+      lastPlay: st.lastPlay ? Object.assign({}, st.lastPlay, { cards: st.lastPlay.cards.slice() }) : null,
+      lastPlaySeat: st.lastPlaySeat,
+      passCount: st.passCount,
+      mustContainClub3: st.mustContainClub3,
+      playedCards: st.playedCards.slice(),
+      history: st.history.map(h => ({ seat: h.seat, action: h.action, type: h.type || null, cards: h.cards ? h.cards.slice() : [] })),
+      winner: st.winner,
+      roundScores: st.roundScores.slice(),
+      assistPolicy: st.assistPolicy,
+      puzzleId: st.puzzleId,
+      cryptoProofVerified: st.cryptoProofVerified
+    };
+  }
+
+  function applyMove(st, seat, rawCards, opts) {
+    if (opts && typeof opts === 'object') {
+      if (opts.reqId && Array.isArray(st.seenReqIds) && st.seenReqIds.includes(opts.reqId)) {
+        return { ok: true, state: st, dedup: true };
+      }
+      if (typeof opts.seq === 'number' && opts.seq < (st.seq || 0)) {
+        return { ok: true, state: st, stale: true };
+      }
+      if (typeof opts.controllerEpoch === 'number' && opts.controllerEpoch < (st.controllerEpoch || 0)) {
+        return { ok: false, error: 'stale_epoch' };
+      }
+    }
     if (st.phase !== 'playing') return { ok: false, error: 'game_ended' };
     if (seat !== st.turn) return { ok: false, error: 'not_your_turn' };
     const next = cloneState(st);
@@ -793,6 +850,10 @@
         next.lastPlay = null;
         next.lastPlaySeat = null;
         next.passCount = 0;
+      }
+      next.seq = (st.seq || 0) + 1;
+      if (opts && opts.reqId) {
+        next.seenReqIds = (next.seenReqIds || []).concat(opts.reqId).slice(-200);
       }
       return { ok: true, state: next, action: 'pass' };
     }
@@ -832,6 +893,10 @@
     next.lastPlaySeat = seat;
     next.passCount = 0;
     next.mustContainClub3 = false;
+    next.seq = (st.seq || 0) + 1;
+    if (opts && opts.reqId) {
+      next.seenReqIds = (next.seenReqIds || []).concat(opts.reqId).slice(-200);
+    }
 
     if (next.hands[seat].length === 0) {
       next.phase = 'ended';
@@ -932,7 +997,21 @@
     }
 
     if (hands.some(h => !Array.isArray(h))) return { ok: false, error: 'missing_hands' };
+    const seenInit = new Set();
+    for (const h of hands) {
+      for (const c of h) {
+        if (seenInit.has(c)) return { ok: false, error: 'duplicate_card' };
+        seenInit.add(c);
+      }
+    }
     const tablePlay = tableSpec ? classifyHand(tableSpec.cards, rules) : null;
+    if (tableSpec && !tablePlay) return { ok: false, error: 'bad_table_play' };
+    if (tablePlay) {
+      for (const c of tablePlay.cards) {
+        if (seenInit.has(c)) return { ok: false, error: 'duplicate_card' };
+        seenInit.add(c);
+      }
+    }
     const snapshots = [];
     let state = createGameState({
       rules, roundNo, hands, turn: turn0, mustContainClub3: club3,
@@ -1194,6 +1273,7 @@
     createGameState,
     cloneState,
     makeVisibleState,
+    sanitizeStateForPlayer,
     applyMove,
     exportRecord,
     importRecord,
