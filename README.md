@@ -16,7 +16,7 @@ Big Two is a free, zero-dependency, offline-ready 4-player climbing card game (T
 - **Rule Variants (fully synced)**: Presets & toggles for first lead (♣3 / prev winner), suit order, straight rules (`2-3-4-5-6` vs `A-2-3-4-5` vs no-2), plain flush, standalone triple, monster beating rules, scoring multipliers, and shutout. Encoded into URL hashes, records, puzzles, P2P rooms, and AI.
 - **Records & Endgame Puzzles**: Scrollable move log, post-round showdown, text record export/download + paste-to-restore (`BIG-TWO-RECORD v1`), and 8 classic endgame puzzles with shareable links & QR.
 - **Pure SVG Cards & Comfort Themes**: Crisp large corner indices, geometric J/Q/K emblems, classic/4-color suits (colorblind-friendly), and 4 eye-care table felts (Pine, Linen, Navy, Dark).
-- **Responsive Layout**: Single-page dual-pane desktop (`1280×800`); full-viewport card table with 3 lightweight bottom tabs on mobile (`390×844`) preserving card selection.
+- **Responsive Layout**: Single-page dual-pane desktop (`1280×800`); full-viewport card table with 4 lightweight bottom tabs on mobile (`390×844`) preserving card selection.
 - **18 Languages & Offline Ready**: Full 18-language detection (`en`, `zh-TW`, `zh-CN`, `ja`, `ko`, `es`, `pt`, `fr`, `de`, `it`, `ru`, `tr`, `ar`, `hi`, `bn`, `id`, `vi`, `th`), RTL support, Service Worker update isolation, and single-file `offline.html` (`Ctrl+S` / `⌘S`).
 
 ## Install & Updates

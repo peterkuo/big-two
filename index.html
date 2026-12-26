@@ -40,7 +40,6 @@
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
-        <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
         <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" aria-haspopup="dialog" title="Share">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 5l5 5-5 5"/>
@@ -51,10 +50,17 @@
       </div>
     </header>
 
-    <!-- Main Dual-Pane Workspace (Desktop single-page; Mobile 3-tab full-screen) -->
+    <!-- Main Dual-Pane Workspace (Desktop single-page; Mobile 4-tab full-screen) -->
     <main class="workspace" data-tab="table">
       <!-- Left Column: Felt Card Table -->
       <section class="pane-table" aria-label="Card table">
+        <!-- Mobile Table Quick Toolbar (<= 959px only, keeps Undo/Eval/New/Mode reachable on Table tab) -->
+        <div class="mobile-toolbar" aria-label="Table controls">
+          <button id="mUndoBtn" type="button" class="tool-btn" data-text="undo">↶ Undo</button>
+          <button id="mEvalBtn" type="button" class="tool-btn eval-btn" aria-pressed="false" data-text="evalBtn">◎ Eval</button>
+          <button id="mNewBtn" type="button" class="tool-btn" data-text="newRound">↺ New</button>
+          <button id="mModeBtn" type="button" class="tool-btn" aria-haspopup="dialog" data-text="modeMenu">☰ Mode</button>
+        </div>
         <div class="table-felt">
           <!-- Compact Table Status Strip -->
           <div class="table-meta-bar">
@@ -71,7 +77,10 @@
               <span class="seat-count" id="seat2Count">13</span>
               <span class="seat-score" id="seat2Score" dir="ltr">0</span>
             </div>
-            <div class="seat-alert" id="seat2Alert" hidden></div>
+            <div class="seat-tags">
+              <span class="seat-alert" id="seat2Alert" hidden></span>
+              <span class="seat-pass" id="seat2Pass" hidden></span>
+            </div>
             <div class="seat-backs" id="seat2Backs" aria-hidden="true"></div>
           </div>
 
@@ -84,7 +93,10 @@
                 <span class="seat-count" id="seat1Count">13</span>
                 <span class="seat-score" id="seat1Score" dir="ltr">0</span>
               </div>
-              <div class="seat-alert" id="seat1Alert" hidden></div>
+              <div class="seat-tags">
+                <span class="seat-alert" id="seat1Alert" hidden></span>
+                <span class="seat-pass" id="seat1Pass" hidden></span>
+              </div>
               <div class="seat-backs" id="seat1Backs" aria-hidden="true"></div>
             </div>
 
@@ -102,7 +114,10 @@
                 <span class="seat-count" id="seat3Count">13</span>
                 <span class="seat-score" id="seat3Score" dir="ltr">0</span>
               </div>
-              <div class="seat-alert" id="seat3Alert" hidden></div>
+              <div class="seat-tags">
+                <span class="seat-alert" id="seat3Alert" hidden></span>
+                <span class="seat-pass" id="seat3Pass" hidden></span>
+              </div>
               <div class="seat-backs" id="seat3Backs" aria-hidden="true"></div>
             </div>
           </div>
@@ -111,6 +126,12 @@
           <div id="puzzleBanner" class="puzzle-banner" hidden>
             <span id="puzzleTitle"></span>
             <button id="puzzleHintBtn" type="button" class="mini-btn" data-text="hint">Hint</button>
+          </div>
+
+          <!-- Review Mode Return Strip (shown when roundResult is dismissed via Review) -->
+          <div id="reviewReturnBar" class="review-return-bar" hidden>
+            <button id="reviewShowResultBtn" type="button" class="mini-btn" data-text="backToResult">Show Result</button>
+            <button id="reviewNextBtn" type="button" class="mini-btn primary-mini" data-text="newRound">↺ New</button>
           </div>
 
           <!-- Active Round Controls & Hand Area -->
@@ -122,18 +143,21 @@
                 <span class="seat-count" id="seat0Count">13</span>
                 <span class="seat-score" id="seat0Score" dir="ltr">0</span>
               </div>
+              <span class="seat-pass" id="seat0Pass" hidden></span>
               <span id="comboPreview" class="combo-preview" aria-live="polite"></span>
+              <div class="self-tools">
+                <button id="sortBtn" type="button" class="mini-btn table-mini-btn" data-text="sortRank">Sort</button>
+                <button id="clearSelBtn" type="button" class="mini-btn table-mini-btn" data-text="deselect">Clear</button>
+              </div>
             </div>
 
             <div id="playerHand" class="player-hand" role="group" aria-label="Your hand"></div>
 
-            <!-- Action Row -->
+            <!-- Action Row (3 primary combat buttons) -->
             <div class="hand-actions">
               <button id="playBtn" type="button" class="act-btn primary" data-text="play">Play</button>
               <button id="passBtn" type="button" class="act-btn" data-text="pass">Pass</button>
               <button id="hintBtn" type="button" class="act-btn" data-text="hint">Hint</button>
-              <button id="sortBtn" type="button" class="act-btn" data-text="sortRank">Sort</button>
-              <button id="clearSelBtn" type="button" class="act-btn subtle" data-text="deselect">Clear</button>
             </div>
           </div>
 
@@ -274,7 +298,7 @@
           <button type="button" class="seg-btn" data-mode="p2p" data-text="modeP2P">Online P2P</button>
         </div>
         <div id="seatConfigBox" class="seat-config-box"></div>
-        <div class="field-row">
+        <div id="assistPolicyRow" class="field-row">
           <label for="assistPolicySelect" data-text="assistPolicy">Computer assist</label>
           <select id="assistPolicySelect" class="ctrl-select">
             <option value="off" data-text="assistOff">Off</option>
@@ -299,6 +323,7 @@
           </div>
           <div id="p2pRoomInfo" class="p2p-room-info" hidden></div>
           <div class="p2p-leave-row" id="p2pLeaveRow" hidden>
+            <button id="p2pInviteBtn" type="button" class="mini-btn primary-mini" data-text="inviteQr">Invite / QR</button>
             <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (Handover to AI)</button>
             <button id="disconnectBtn" type="button" class="mini-btn" data-text="disconnect">Close Room</button>
           </div>
@@ -313,68 +338,56 @@
           <button type="button" class="seg-btn" data-preset="hk" data-text="presetHK">Hong Kong</button>
           <button type="button" class="seg-btn" data-preset="casual" data-text="presetCasual">Casual</button>
         </div>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="ruleFirstLead">First lead</span>
-            <select id="rFirstLead" class="ctrl-select">
-              <option value="club3" data-text="leadClub3">♣3 always</option>
-              <option value="lastWinner" data-text="leadWinner">Prev winner</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleSuitOrder">Suit order</span>
-            <select id="rSuitOrder" class="ctrl-select">
-              <option value="cdhs">♣ &lt; ♦ &lt; ♥ &lt; ♠</option>
-              <option value="dchs">♦ &lt; ♣ &lt; ♥ &lt; ♠</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleStraight">Straights</span>
-            <select id="rStraightRule" class="ctrl-select">
-              <option value="taiwan" data-text="stTaiwan">23456 max, A2345 min</option>
-              <option value="hk" data-text="stHK">23456 &gt; A2345 &gt; TJQKA</option>
-              <option value="no2" data-text="stNo2">No 2s (34567–TJQKA)</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleStraightCmp">Straight tie-break</span>
-            <select id="rStraightCmp" class="ctrl-select">
-              <option value="topCard" data-text="cmpTop">Key card suit</option>
-              <option value="maxSuit" data-text="cmpMax">Max card suit</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleMonsterBeat">Monster beats</span>
-            <select id="rMonsterBeat" class="ctrl-select">
-              <option value="singleAndFive" data-text="monSingleFive">Single (incl. 2) &amp; 5-card</option>
-              <option value="any" data-text="monAny">Any non-monster</option>
-              <option value="fiveOnly" data-text="monFive">5-card only</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleScoreMode">Scoring</span>
-            <select id="rScoreMode" class="ctrl-select">
-              <option value="taiwan" data-text="scTaiwan">Taiwan (×1/2/3/4)</option>
-              <option value="hk" data-text="scHK">HK (×1/2/3/4)</option>
-              <option value="simple" data-text="scSimple">Simple (1× cards)</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="rFlush" type="checkbox"><span data-text="ruleFlush">Plain flush (5-card)</span></label>
-          <label class="switch-row"><input id="rTriple" type="checkbox"><span data-text="ruleTriple">Standalone triple</span></label>
-          <label class="switch-row"><input id="rMonsterChain" type="checkbox" checked><span data-text="ruleMonsterChain">Straight flush &gt; Four</span></label>
-          <label class="switch-row"><input id="rTopGuard" type="checkbox"><span data-text="ruleTopGuard">Force highest vs 1 card</span></label>
-          <label class="switch-row"><input id="rDouble2" type="checkbox" checked><span data-text="ruleDouble2">×2 per remaining 2</span></label>
-          <label class="switch-row"><input id="rShutout" type="checkbox" checked><span data-text="ruleShutout">Shutout ×2 (13 left)</span></label>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h3 data-text="appearance">Appearance</h3>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="feltTheme">Table felt</span>
-            <select id="feltSelect" class="ctrl-select">
-              <option value="pine" data-text="feltPine">Pine Green</option>
-              <option value="linen" data-text="feltLinen">Warm Linen</option>
-              <option value="navy" data-text="feltNavy">Deep Navy</option>
-              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="fourColorToggle" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
-        </div>
+        <details id="customRulesDetails" class="rules-details">
+          <summary data-text="customRules">Customize detailed rules (12)</summary>
+          <div class="rules-grid">
+            <label class="field-check"><span data-text="ruleFirstLead">First lead</span>
+              <select id="rFirstLead" class="ctrl-select">
+                <option value="club3" data-text="leadClub3">♣3 always</option>
+                <option value="lastWinner" data-text="leadWinner">Prev winner</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleSuitOrder">Suit order</span>
+              <select id="rSuitOrder" class="ctrl-select">
+                <option value="cdhs">♣ &lt; ♦ &lt; ♥ &lt; ♠</option>
+                <option value="dchs">♦ &lt; ♣ &lt; ♥ &lt; ♠</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleStraight">Straights</span>
+              <select id="rStraightRule" class="ctrl-select">
+                <option value="taiwan" data-text="stTaiwan">23456 max, A2345 min</option>
+                <option value="hk" data-text="stHK">23456 &gt; A2345 &gt; TJQKA</option>
+                <option value="no2" data-text="stNo2">No 2s (34567–TJQKA)</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleStraightCmp">Straight tie-break</span>
+              <select id="rStraightCmp" class="ctrl-select">
+                <option value="topCard" data-text="cmpTop">Key card suit</option>
+                <option value="maxSuit" data-text="cmpMax">Max card suit</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleMonsterBeat">Monster beats</span>
+              <select id="rMonsterBeat" class="ctrl-select">
+                <option value="singleAndFive" data-text="monSingleFive">Single (incl. 2) &amp; 5-card</option>
+                <option value="any" data-text="monAny">Any non-monster</option>
+                <option value="fiveOnly" data-text="monFive">5-card only</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleScoreMode">Scoring</span>
+              <select id="rScoreMode" class="ctrl-select">
+                <option value="taiwan" data-text="scTaiwan">Taiwan (×1/2/3/4)</option>
+                <option value="hk" data-text="scHK">HK (×1/2/3/4)</option>
+                <option value="simple" data-text="scSimple">Simple (1× cards)</option>
+              </select>
+            </label>
+            <label class="switch-row"><input id="rFlush" type="checkbox"><span data-text="ruleFlush">Plain flush (5-card)</span></label>
+            <label class="switch-row"><input id="rTriple" type="checkbox"><span data-text="ruleTriple">Standalone triple</span></label>
+            <label class="switch-row"><input id="rMonsterChain" type="checkbox" checked><span data-text="ruleMonsterChain">Straight flush &gt; Four</span></label>
+            <label class="switch-row"><input id="rTopGuard" type="checkbox"><span data-text="ruleTopGuard">Force highest vs 1 card</span></label>
+            <label class="switch-row"><input id="rDouble2" type="checkbox" checked><span data-text="ruleDouble2">×2 per remaining 2</span></label>
+            <label class="switch-row"><input id="rShutout" type="checkbox" checked><span data-text="ruleShutout">Shutout ×2 (13 left)</span></label>
+          </div>
+        </details>
       </div>
     </div>
     <div class="modal-actions">
@@ -420,9 +433,11 @@
     </div>
     <div class="share-content">
       <p id="shareDesc" class="share-desc"></p>
+      <div id="shareReportBox" class="share-report-box" hidden></div>
       <div id="shareQrBox" class="qr-box" aria-label="QR Code"></div>
       <input id="shareUrlInput" class="text-input share-url" type="text" readonly aria-label="Share link">
       <div class="modal-actions wrap">
+        <button id="shareCopyReportBtn" type="button" class="act-btn primary" data-text="copyReport" hidden>Copy Report</button>
         <button id="shareCopyLinkBtn" type="button" class="act-btn primary" data-text="copyLink">Copy Link</button>
         <button id="shareCopyRecordBtn" type="button" class="act-btn" data-text="copyRecord">Copy Record</button>
         <button id="shareNativeBtn" type="button" class="act-btn" data-text="nativeShare" hidden>System Share</button>
@@ -440,6 +455,9 @@
       <section class="help-pref">
         <h3 data-text="appearance">Appearance</h3>
         <div class="rules-grid">
+          <label class="field-check"><span data-text="language">Language</span>
+            <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
+          </label>
           <label class="field-check"><span data-text="feltTheme">Table felt</span>
             <select id="helpFeltSelect" class="ctrl-select">
               <option value="pine" data-text="feltPine">Pine Green</option>

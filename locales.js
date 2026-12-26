@@ -242,7 +242,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Tap New again to restart this round.",
+    "confirmResetScores": "Tap Reset again to clear scores.",
+    "backToResult": "Show Result",
+    "customRules": "Customize detailed rules (12)",
+    "inviteQr": "Invite / QR",
+    "copyReport": "Copy Report",
+    "battleReport": "Big Two ({rule}) Round {r}: {winner} won ({score})! Play same rules → {url}"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -485,7 +492,14 @@ const messages = {
     "fatalTitle": "發生未預期錯誤",
     "resetAndReload": "重設並重新載入",
     "reloadOnly": "重新載入",
-    "scoreResetDone": "累計計分板已歸零。"
+    "scoreResetDone": "累計計分板已歸零。",
+    "confirmNewRound": "再點一次「新局」確認重新發牌。",
+    "confirmResetScores": "再點一次「歸零」確認清除戰績。",
+    "backToResult": "查看結算",
+    "customRules": "自訂細項規則（12 項）",
+    "inviteQr": "邀請連結 / QR",
+    "copyReport": "複製戰報",
+    "battleReport": "大老二（{rule}）第 {r} 局：{winner} 獲勝（{score} 分）！同規則來一局 → {url}"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -728,7 +742,14 @@ const messages = {
     "fatalTitle": "发生意外错误",
     "resetAndReload": "重置并重新加载",
     "reloadOnly": "重新加载",
-    "scoreResetDone": "计分板已归零。"
+    "scoreResetDone": "计分板已归零。",
+    "confirmNewRound": "再点一次「新局」确认重新发牌。",
+    "confirmResetScores": "再点一次「清零」确认清除战绩。",
+    "backToResult": "查看结算",
+    "customRules": "自定义细项规则（12 项）",
+    "inviteQr": "邀请链接 / QR",
+    "copyReport": "复制战报",
+    "battleReport": "大老二（{rule}）第 {r} 局：{winner} 获胜（{score} 分）！同规则来一局 → {url}"
   },
   "ja": {
     "name": "日本語",
@@ -971,7 +992,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "もう一度「新規」を押すと再配牌します。",
+    "confirmResetScores": "もう一度「リセット」を押すとスコアを消去します。",
+    "backToResult": "結果を表示",
+    "customRules": "詳細ルール設定（12項目）",
+    "inviteQr": "招待リンク / QR",
+    "copyReport": "戦績をコピー",
+    "battleReport": "ビッグツー（{rule}）第{r}局：{winner}が勝利（{score}）！同じルールで対戦 → {url}"
   },
   "ko": {
     "name": "한국어",
@@ -1214,7 +1242,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "새 게임을 한 번 더 누르면 다시 시작합니다.",
+    "confirmResetScores": "초기화를 한 번 더 누르면 점수가 지워집니다.",
+    "backToResult": "결과 보기",
+    "customRules": "세부 규칙 설정 (12개)",
+    "inviteQr": "초대 링크 / QR",
+    "copyReport": "전적 복사",
+    "battleReport": "빅투({rule}) {r}라운드: {winner} 승리({score})! 같은 규칙으로 한 판 → {url}"
   },
   "es": {
     "name": "Español",
@@ -1457,7 +1492,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Pulsa Nuevo otra vez para reiniciar la ronda.",
+    "confirmResetScores": "Pulsa Reiniciar otra vez para borrar el marcador.",
+    "backToResult": "Ver resultado",
+    "customRules": "Personalizar reglas detalladas (12)",
+    "inviteQr": "Invitar / QR",
+    "copyReport": "Copiar resumen",
+    "battleReport": "Big Two ({rule}) Ronda {r}: ¡ganó {winner} ({score})! Juega con estas reglas → {url}"
   },
   "pt": {
     "name": "Português",
@@ -1700,7 +1742,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Toque em Novo novamente para reiniciar a rodada.",
+    "confirmResetScores": "Toque em Zerar novamente para limpar o placar.",
+    "backToResult": "Ver resultado",
+    "customRules": "Personalizar regras detalhadas (12)",
+    "inviteQr": "Convidar / QR",
+    "copyReport": "Copiar resumo",
+    "battleReport": "Big Two ({rule}) Rodada {r}: {winner} venceu ({score})! Jogue nas mesmas regras → {url}"
   },
   "fr": {
     "name": "Français",
@@ -1943,7 +1992,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Appuyez encore sur Nouveau pour relancer la manche.",
+    "confirmResetScores": "Appuyez encore sur Réinitialiser pour effacer les scores.",
+    "backToResult": "Voir le résultat",
+    "customRules": "Personnaliser les règles détaillées (12)",
+    "inviteQr": "Inviter / QR",
+    "copyReport": "Copier le bilan",
+    "battleReport": "Big Two ({rule}) Manche {r} : {winner} gagne ({score}) ! Jouez avec ces règles → {url}"
   },
   "de": {
     "name": "Deutsch",
@@ -2186,7 +2242,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Erneut auf Neu tippen, um die Runde neu zu starten.",
+    "confirmResetScores": "Erneut auf Zurücksetzen tippen, um Punkte zu löschen.",
+    "backToResult": "Ergebnis zeigen",
+    "customRules": "Detailregeln anpassen (12)",
+    "inviteQr": "Einladen / QR",
+    "copyReport": "Bericht kopieren",
+    "battleReport": "Big Two ({rule}) Runde {r}: {winner} gewinnt ({score})! Gleiche Regeln spielen → {url}"
   },
   "it": {
     "name": "Italiano",
@@ -2429,7 +2492,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Tocca di nuovo Nuova per riavviare la mano.",
+    "confirmResetScores": "Tocca di nuovo Azzera per cancellare i punteggi.",
+    "backToResult": "Mostra risultato",
+    "customRules": "Personalizza regole dettagliate (12)",
+    "inviteQr": "Invita / QR",
+    "copyReport": "Copia riepilogo",
+    "battleReport": "Big Two ({rule}) Mano {r}: ha vinto {winner} ({score})! Gioca con queste regole → {url}"
   },
   "ru": {
     "name": "Русский",
@@ -2672,7 +2742,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Нажмите «Новая» ещё раз, чтобы перезапустить раунд.",
+    "confirmResetScores": "Нажмите «Сброс» ещё раз, чтобы очистить счёт.",
+    "backToResult": "Показать итог",
+    "customRules": "Подробные правила (12)",
+    "inviteQr": "Пригласить / QR",
+    "copyReport": "Копировать отчёт",
+    "battleReport": "Big Two ({rule}) Раунд {r}: победил {winner} ({score})! Сыграть по этим правилам → {url}"
   },
   "tr": {
     "name": "Türkçe",
@@ -2915,7 +2992,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Bu turu yeniden başlatmak için Yeni tuşuna tekrar dokunun.",
+    "confirmResetScores": "Skorları temizlemek için Sıfırla tuşuna tekrar dokunun.",
+    "backToResult": "Sonucu Göster",
+    "customRules": "Ayrıntılı kuralları özelleştir (12)",
+    "inviteQr": "Davet / QR",
+    "copyReport": "Raporu Kopyala",
+    "battleReport": "Big Two ({rule}) Tur {r}: {winner} kazandı ({score})! Aynı kurallarla oyna → {url}"
   },
   "ar": {
     "name": "العربية",
@@ -3158,7 +3242,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "اضغط جديد مرة أخرى لإعادة بدء الجولة.",
+    "confirmResetScores": "اضغط إعادة تعيين مرة أخرى لمسح النقاط.",
+    "backToResult": "عرض النتيجة",
+    "customRules": "تخصيص القواعد التفصيلية (12)",
+    "inviteQr": "دعوة / QR",
+    "copyReport": "نسخ التقرير",
+    "battleReport": "Big Two ({rule}) الجولة {r}: فاز {winner} ({score})! العب بنفس القواعد ← {url}"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3401,7 +3492,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "यह राउंड फिर से शुरू करने के लिए नया पर दोबारा टैप करें।",
+    "confirmResetScores": "स्कोर साफ़ करने के लिए रीसेट पर दोबारा टैप करें।",
+    "backToResult": "परिणाम देखें",
+    "customRules": "विस्तृत नियम बदलें (12)",
+    "inviteQr": "आमंत्रण / QR",
+    "copyReport": "रिपोर्ट कॉपी करें",
+    "battleReport": "Big Two ({rule}) राउंड {r}: {winner} जीते ({score})! इन्हीं नियमों से खेलें → {url}"
   },
   "bn": {
     "name": "বাংলা",
@@ -3644,7 +3742,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "এই রাউন্ড পুনরায় শুরু করতে আবার নতুন চাপুন।",
+    "confirmResetScores": "স্কোর মুছতে আবার রিসেট চাপুন।",
+    "backToResult": "ফলাফল দেখুন",
+    "customRules": "বিস্তারিত নিয়ম কাস্টমাইজ (12)",
+    "inviteQr": "আমন্ত্রণ / QR",
+    "copyReport": "রিপোর্ট কপি করুন",
+    "battleReport": "Big Two ({rule}) রাউন্ড {r}: {winner} জিতেছেন ({score})! একই নিয়মে খেলুন → {url}"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3887,7 +3992,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Ketuk Baru lagi untuk memulai ulang ronde ini.",
+    "confirmResetScores": "Ketuk Reset lagi untuk menghapus skor.",
+    "backToResult": "Lihat Hasil",
+    "customRules": "Sesuaikan aturan rinci (12)",
+    "inviteQr": "Undang / QR",
+    "copyReport": "Salin Laporan",
+    "battleReport": "Big Two ({rule}) Ronde {r}: {winner} menang ({score})! Main aturan sama → {url}"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4130,7 +4242,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Chạm Ván mới lần nữa để chia lại ván này.",
+    "confirmResetScores": "Chạm Đặt lại lần nữa để xoá bảng điểm.",
+    "backToResult": "Xem kết quả",
+    "customRules": "Tuỳ chỉnh luật chi tiết (12)",
+    "inviteQr": "Mời / QR",
+    "copyReport": "Chép báo cáo",
+    "battleReport": "Big Two ({rule}) Ván {r}: {winner} thắng ({score})! Chơi cùng luật → {url}"
   },
   "th": {
     "name": "ไทย",
@@ -4373,7 +4492,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "แตะ ใหม่ อีกครั้งเพื่อเริ่มตานี้ใหม่",
+    "confirmResetScores": "แตะ รีเซ็ต อีกครั้งเพื่อล้างคะแนน",
+    "backToResult": "ดูผลลัพธ์",
+    "customRules": "ปรับแต่งกติกาละเอียด (12)",
+    "inviteQr": "เชิญ / QR",
+    "copyReport": "คัดลอกสรุปผล",
+    "battleReport": "Big Two ({rule}) ตาที่ {r}: {winner} ชนะ ({score})! เล่นกติกาเดียวกัน → {url}"
   }
 };
 

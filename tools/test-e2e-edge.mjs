@@ -172,7 +172,7 @@ try {
   const evalHtml = await desk.client.eval(`document.getElementById('evalBody').textContent`);
   assert.ok(evalHtml.length > 10, 'Eval panel should populate');
 
-  // Open Share Dialog and verify QR <svg> actually renders with path!
+  // Open Share Dialog from Round Result and verify QR <svg> + Battle Report render visibly!
   await desk.client.eval(`document.getElementById('shareBtn').click()`);
   await wait(250);
   const qrCheck = await desk.client.eval(`(() => {
@@ -184,7 +184,7 @@ try {
   assert.equal(qrCheck.ok, true, 'QR <svg> must render visibly in Share dialog');
   await desk.client.eval(`document.getElementById('shareDialog').close()`);
 
-  // Load puzzle, play instant full-house win (p7-fullhouse-finish), check showdown
+  // Load puzzle, play instant full-house win (p7-fullhouse-finish), check showdown + battle report + review return bar
   await desk.client.eval(`window.BigTwoApp.loadPuzzle('p7-fullhouse-finish')`);
   await wait(250);
   await desk.client.eval(`document.querySelectorAll('#playerHand .card-btn').forEach(b => b.click())`);
@@ -200,6 +200,21 @@ try {
   assert.equal(endedState.fatal, false, 'Fatal overlay triggered: ' + endedState.fatalMsg);
   assert.equal(endedState.phase, 'ended');
   assert.equal(endedState.resVisible, true);
+
+  // Verify Battle Report share from #resultShareBtn
+  await desk.client.eval(`document.getElementById('resultShareBtn').click()`);
+  await wait(150);
+  const reportText = await desk.client.eval(`document.getElementById('shareReportBox')?.hidden ? '' : document.getElementById('shareReportBox').textContent`);
+  assert.ok(reportText.includes('大老二') && reportText.includes('→'), 'Battle report should be populated from resultShareBtn');
+  await desk.client.eval(`document.getElementById('shareDialog').close()`);
+
+  // Verify Review button reveals #reviewReturnBar
+  await desk.client.eval(`document.getElementById('resultReplayBtn').click()`);
+  await wait(120);
+  assert.equal(await desk.client.eval(`document.getElementById('reviewReturnBar').hidden`), false, 'Review return bar should be visible');
+  await desk.client.eval(`document.getElementById('reviewShowResultBtn').click()`);
+  await wait(120);
+  assert.equal(await desk.client.eval(`document.getElementById('roundResult').hidden`), false, 'Show Result button should restore overlay');
 
   // Test Undo -> Forward symmetry via toolbar
   await desk.client.eval(`document.getElementById('undoBtn').click()`);
@@ -228,6 +243,16 @@ try {
 
   const mOverflow0 = await mob.client.eval(`document.documentElement.scrollWidth - window.innerWidth`);
   assert.ok(mOverflow0 <= 0, `Mobile table horizontal overflow: ${mOverflow0}px`);
+
+  // Verify mobile quick toolbar (Undo / Eval / New / Mode) is visible on Table tab with >= 44px tap height
+  const mBarCheck = await mob.client.eval(`(['mUndoBtn', 'mEvalBtn', 'mNewBtn', 'mModeBtn'].map(id => {
+    const el = document.getElementById(id);
+    const r = el?.getBoundingClientRect();
+    return { id, vis: !!r && r.width > 40 && r.height >= 44, h: r?.height || 0 };
+  }))`);
+  for (const item of mBarCheck) {
+    assert.equal(item.vis, true, `Mobile toolbar button ${item.id} must be visible and >=44px tall (got ${item.h}px)`);
+  }
 
   // Select 2 cards, switch Tracker -> Record -> Eval -> Table, verify selection preserved & 0px overflow!
   await mob.client.eval(`const bs = document.querySelectorAll('#playerHand .card-btn'); bs[0].click(); bs[1].click();`);

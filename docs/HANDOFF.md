@@ -31,7 +31,12 @@ node tools/calibrate-levels.mjs --deals 48
 node tools/test-e2e-edge.mjs
 ```
 
-## 狀態（v002 記牌輔助頁 ＋ 七點式 QA 穩定性修復與 1,000 局壓測通過）
+## 狀態（v003 REVIEW.md Top 3 與關鍵 Bug 修繕完成）
+- `v003`（2026-12-26）依 `docs/REVIEW.md` 完成全部 Top 3 與關鍵 UX 修繕（落實 R098 / R099 / R100）：
+  - **手機牌桌控場列與防誤觸**：在 `.pane-table` 頂部新增手機專用 `.mobile-toolbar`（`#mUndoBtn`、`#mEvalBtn`、`#mNewBtn`、`#mModeBtn`，均 `>= 44px` 熱區），`data-tab="table"` 下無須切頁即可悔棋、開關評估、重開新局與開模式選單；進行中牌局點「新局」與非零戰績點「歸零」均加入 3.2 秒兩段式確認防誤觸；局末按「回顧」後顯示 `#reviewReturnBar`（「查看結算」／「新局」）。
+  - **頂欄減肥、視覺焦點與場上 PASS 氣泡**：將 `#language` 移入 `#helpDialog` 使手機頂欄維持緊湊單行（釋放縱向空間並加寬手機兩排手牌 `row-gap: 10px` 防上浮重疊）；`.hand-actions` 精簡為「出牌」（暗色桌布暖琥珀高對比焦點、淺色桌布深松綠）／「不出」／「提示」，「排序」與「清除」移至 `.self-meta` 右側 `.self-tools`；`renderSeats()` 補齊各座當前墩 PASS 氣泡（`.seat-pass`）。
+  - **彈窗減法、一鍵邀請、勝局戰報與桌面快捷鍵**：`#modeDialog` 折疊 12 項進階規則進 `<details>`、移除重複 Appearance 區塊、Solo 模式隱藏 `#assistPolicyRow`、建房列新增 `#p2pInviteBtn` 一鍵開邀請 QR；`#evalBody` 移除重複的 `.rank-tracker`；`#resultShareBtn` 開啟分享窗時顯示人類可讀戰報與「複製戰報」；補齊桌面快捷鍵（`Enter`、`P`、`H`、`S`、`Ctrl/Cmd+Z`、`Ctrl+Y`/`Shift+Z`）；同步補齊 18 語系與 4 分頁文件敘述。
+  - **驗收全過**：`offline.mjs` 重建完成、`verify.mjs`（16/16）、`stability-lint.mjs`（0 error / 0 warn）、`stability-smoke.mjs`（5/5）、`test-e2e-edge.mjs`（桌機/手機 0px 溢出＋手機控場列 `>=44px`＋戰報＋Review 返回條）、`test-differential.mjs`、`test-properties.mjs`、`test-crypto-p2p.mjs`、`test-mutation.mjs`（12/12）、`state-test.mjs`（1000 games, 0 errors）全數通過。
 - `v002` 新增「記牌輔助頁」（整副 52 張 4×13 矩陣＋4 家各別出牌紀錄／順序與大小切換；桌機右欄分頁、手機底部 4 輕分頁）。
 - `2026-12-26` 完成七點式靜態審查、7 項局部 Diff 修復與 `tools/state-test.mjs` 千局無頭壓測：
   - `bigtwo-core.js`：新增 `seq`/`controllerEpoch`/`seenReqIds`（上限 200）與 `applyMove` 冪等／亂序／世代防護（且先判 `reqId` 與舊 `seq` 再判 `game_ended`）；新增單一出口 `sanitizeStateForPlayer(st, seat)`（他家 `hand` 全程遮罩 `-1`、終局另放 `showdownHands`）；`importRecord` 補齊跨手牌與 `TABLE:` 重複牌 ID 及非法 `TABLE:` 檢核。

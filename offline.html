@@ -12,7 +12,7 @@
   <title>Big Two</title>
   <meta name="robots" content="noindex">
   <style>
-/* Big Two — Muji Minimalist Dual-Pane Desktop / 3-Tab Full-Viewport Mobile */
+/* Big Two — Muji Minimalist Dual-Pane Desktop / 4-Tab Full-Viewport Mobile */
 :root {
   --bg: #f4f1e8;
   --surface: #fbf9f4;
@@ -195,6 +195,10 @@ button, select, input, textarea {
   display: flex;
   flex-direction: column;
 }
+.mobile-toolbar {
+  display: none;
+  flex-shrink: 0;
+}
 .table-felt {
   position: relative;
   flex: 1;
@@ -274,6 +278,13 @@ html[data-felt="linen"] .host-ai-badge { color: #7a4b00; }
   font-variant-numeric: tabular-nums;
   color: var(--felt-muted);
 }
+.seat-tags {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+}
 .seat-alert {
   font-size: 0.68rem;
   font-weight: 700;
@@ -281,6 +292,21 @@ html[data-felt="linen"] .host-ai-badge { color: #7a4b00; }
   border-radius: 999px;
   background: #b83227;
   color: #fff;
+}
+.seat-pass {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(20, 26, 24, 0.72);
+  border: 1px solid rgba(246, 243, 235, 0.34);
+  color: var(--felt-muted);
+  letter-spacing: 0.02em;
+}
+html[data-felt="linen"] .seat-pass {
+  background: rgba(251, 249, 244, 0.9);
+  border-color: rgba(44, 42, 38, 0.25);
+  color: #5a5347;
 }
 .seat-backs {
   display: flex;
@@ -369,6 +395,18 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.25); }
   font-size: 0.78rem;
 }
 
+.review-return-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: var(--felt-chip);
+  border: 1px solid #f0c969;
+}
+
 /* Self Hand Zone */
 .self-zone {
   display: flex;
@@ -380,10 +418,36 @@ html[data-felt="linen"] .center-arena { background: rgba(255, 255, 255, 0.25); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   min-height: 28px;
+  flex-wrap: nowrap;
+}
+.self-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.table-mini-btn {
+  min-height: 30px;
+  padding: 0 9px;
+  background: var(--felt-chip);
+  border: 1px solid var(--felt-border);
+  color: var(--felt-ink);
+}
+.table-mini-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+html[data-felt="linen"] .table-mini-btn:hover:not(:disabled) {
+  background: rgba(251, 249, 244, 0.96);
+}
+.table-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 .combo-preview {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.78rem;
   font-weight: 600;
   color: #f6e2a5;
@@ -469,13 +533,29 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   border-color: #9bbca9;
 }
 .table-felt .act-btn.primary {
-  background: #f4f1e8;
-  color: #213c32;
-  border-color: #fff;
+  background: #e5ad43;
+  color: #1e1c17;
+  border-color: #f4d081;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+.table-felt .act-btn.primary:hover:not(:disabled) {
+  background: #efba52;
+}
+html[data-felt="linen"] .table-felt .act-btn.primary {
+  background: #2c4e41;
+  color: #fbf9f4;
+  border-color: #213c32;
+}
+html[data-felt="linen"] .table-felt .act-btn.primary:hover:not(:disabled) {
+  background: #38574a;
 }
 .table-felt .act-btn {
-  background: rgba(251, 249, 244, 0.9);
+  background: rgba(251, 249, 244, 0.78);
   color: #2c2a26;
+  border-color: rgba(251, 249, 244, 0.45);
+}
+.table-felt .act-btn:hover:not(:disabled) {
+  background: rgba(251, 249, 244, 0.94);
 }
 .act-btn.subtle { opacity: 0.85; }
 .act-btn:disabled {
@@ -534,6 +614,11 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
+}
+.confirm-danger {
+  background: #fcebe9 !important;
+  color: #8f2219 !important;
+  border-color: #c94a3f !important;
 }
 
 .side-card {
@@ -734,6 +819,12 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   white-space: nowrap;
 }
 .mini-btn:hover { background: var(--surface-2); }
+.mini-btn.primary-mini {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.mini-btn.primary-mini:hover { opacity: 0.92; }
 
 .scoreboard-grid {
   display: grid;
@@ -992,6 +1083,25 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   color: var(--accent-ink);
   border-color: var(--accent);
 }
+.rules-details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: var(--bg);
+}
+.rules-details summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 4px 2px;
+  user-select: none;
+}
+.rules-details[open] summary {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1085,6 +1195,18 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
 
 .share-content { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .share-desc { margin: 0; font-size: 0.84rem; color: var(--muted); text-align: center; }
+.share-report-box {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 .qr-box {
   padding: 8px;
   border-radius: 10px;
@@ -1187,18 +1309,32 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   text-align: center;
 }
 
-/* Mobile <= 959px: Full-Viewport Card Table + 3 Lightweight Bottom Tabs (0px horizontal overflow) */
+/* Mobile <= 959px: Full-Viewport Card Table + 4 Lightweight Bottom Tabs (0px horizontal overflow) */
 @media (max-width: 959px) {
   .topbar {
-    flex-wrap: wrap;
-    padding: 4px 8px 6px;
-    gap: 5px;
+    flex-wrap: nowrap;
+    padding: 4px 8px 5px;
+    gap: 6px;
   }
-  .brand-row { width: 100%; justify-content: flex-start; gap: 6px; }
-  .app-title { font-size: 1rem; }
-  .top-controls { width: 100%; justify-content: space-between; }
-  .level-select { flex: 0 0 auto; min-width: 72px; }
-  .lang-select { flex: 1 1 auto; min-width: 7.4rem; white-space: nowrap; }
+  .brand-row { flex: 1 1 auto; min-width: 0; justify-content: flex-start; gap: 5px; }
+  .app-title { font-size: 0.98rem; }
+  .mode-badge { font-size: 0.68rem; padding: 1px 6px; }
+  .version-tag { font-size: 0.68rem; }
+  .top-controls { width: auto; flex-shrink: 0; justify-content: flex-end; gap: 4px; }
+  .level-select { flex: 0 0 auto; min-width: 66px; height: 34px; font-size: 0.8rem; padding: 0 5px; }
+  .top-controls .icon-btn { width: 34px; height: 34px; min-width: 34px; }
+
+  .mobile-toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .mobile-toolbar .tool-btn {
+    min-height: 44px;
+    font-size: 0.76rem;
+    padding: 0 4px;
+  }
 
   .workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -1245,18 +1381,18 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   .seat-name { max-width: 54px; }
   .seat-backs { height: 14px; }
   .pcard-mini-back { width: 9px; height: 13px; margin-left: -6px; }
-  .center-arena { min-height: 92px; padding: 4px; }
-  .center-cards { min-height: 68px; }
+  .center-arena { min-height: 86px; padding: 4px; }
+  .center-cards { min-height: 64px; }
   .center-cards .pcard-wrap { width: 48px; height: 68px; margin-left: -16px; }
 
-  /* Two-row clean card grid on narrow mobile so all 13 corner indices are immediately tappable & readable! */
+  /* Two-row clean card grid on narrow mobile with generous row-gap so selected cards don't overlap top row */
   .player-hand {
     flex-wrap: wrap;
     align-content: flex-end;
     justify-content: center;
-    min-height: 158px;
+    min-height: 162px;
     padding: 14px 2px 4px;
-    row-gap: 4px;
+    row-gap: 10px;
     overflow-x: hidden;
   }
   .card-btn {
@@ -1266,15 +1402,18 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
   }
   .card-btn.selected { transform: translateY(-10px); }
 
-  .hand-actions { gap: 4px; }
+  .hand-actions { gap: 6px; }
   .act-btn {
-    padding: 0 8px;
-    font-size: 0.8rem;
+    padding: 0 10px;
+    font-size: 0.86rem;
     flex: 1 1 0;
+  }
+  .hand-actions .act-btn.primary {
+    flex: 1.35 1 0;
   }
   .rules-grid, .seat-config-box, .puzzle-list { grid-template-columns: minmax(0, 1fr); }
   .side-toolbar { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr); }
-  .tool-btn { font-size: 0.72rem; padding: 0 4px; }
+  .tool-btn { min-height: 44px; font-size: 0.72rem; padding: 0 4px; }
   .app-toast { inset: auto auto 56px 50%; }
 }
 
@@ -1294,7 +1433,6 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       </div>
       <div class="top-controls">
         <select id="levelSelect" class="ctrl-select level-select" aria-label="AI Difficulty"></select>
-        <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
         <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" aria-haspopup="dialog" title="Share">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 5l5 5-5 5"/>
@@ -1305,10 +1443,17 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       </div>
     </header>
 
-    <!-- Main Dual-Pane Workspace (Desktop single-page; Mobile 3-tab full-screen) -->
+    <!-- Main Dual-Pane Workspace (Desktop single-page; Mobile 4-tab full-screen) -->
     <main class="workspace" data-tab="table">
       <!-- Left Column: Felt Card Table -->
       <section class="pane-table" aria-label="Card table">
+        <!-- Mobile Table Quick Toolbar (<= 959px only, keeps Undo/Eval/New/Mode reachable on Table tab) -->
+        <div class="mobile-toolbar" aria-label="Table controls">
+          <button id="mUndoBtn" type="button" class="tool-btn" data-text="undo">↶ Undo</button>
+          <button id="mEvalBtn" type="button" class="tool-btn eval-btn" aria-pressed="false" data-text="evalBtn">◎ Eval</button>
+          <button id="mNewBtn" type="button" class="tool-btn" data-text="newRound">↺ New</button>
+          <button id="mModeBtn" type="button" class="tool-btn" aria-haspopup="dialog" data-text="modeMenu">☰ Mode</button>
+        </div>
         <div class="table-felt">
           <!-- Compact Table Status Strip -->
           <div class="table-meta-bar">
@@ -1325,7 +1470,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
               <span class="seat-count" id="seat2Count">13</span>
               <span class="seat-score" id="seat2Score" dir="ltr">0</span>
             </div>
-            <div class="seat-alert" id="seat2Alert" hidden></div>
+            <div class="seat-tags">
+              <span class="seat-alert" id="seat2Alert" hidden></span>
+              <span class="seat-pass" id="seat2Pass" hidden></span>
+            </div>
             <div class="seat-backs" id="seat2Backs" aria-hidden="true"></div>
           </div>
 
@@ -1338,7 +1486,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
                 <span class="seat-count" id="seat1Count">13</span>
                 <span class="seat-score" id="seat1Score" dir="ltr">0</span>
               </div>
-              <div class="seat-alert" id="seat1Alert" hidden></div>
+              <div class="seat-tags">
+                <span class="seat-alert" id="seat1Alert" hidden></span>
+                <span class="seat-pass" id="seat1Pass" hidden></span>
+              </div>
               <div class="seat-backs" id="seat1Backs" aria-hidden="true"></div>
             </div>
 
@@ -1356,7 +1507,10 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
                 <span class="seat-count" id="seat3Count">13</span>
                 <span class="seat-score" id="seat3Score" dir="ltr">0</span>
               </div>
-              <div class="seat-alert" id="seat3Alert" hidden></div>
+              <div class="seat-tags">
+                <span class="seat-alert" id="seat3Alert" hidden></span>
+                <span class="seat-pass" id="seat3Pass" hidden></span>
+              </div>
               <div class="seat-backs" id="seat3Backs" aria-hidden="true"></div>
             </div>
           </div>
@@ -1365,6 +1519,12 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           <div id="puzzleBanner" class="puzzle-banner" hidden>
             <span id="puzzleTitle"></span>
             <button id="puzzleHintBtn" type="button" class="mini-btn" data-text="hint">Hint</button>
+          </div>
+
+          <!-- Review Mode Return Strip (shown when roundResult is dismissed via Review) -->
+          <div id="reviewReturnBar" class="review-return-bar" hidden>
+            <button id="reviewShowResultBtn" type="button" class="mini-btn" data-text="backToResult">Show Result</button>
+            <button id="reviewNextBtn" type="button" class="mini-btn primary-mini" data-text="newRound">↺ New</button>
           </div>
 
           <!-- Active Round Controls & Hand Area -->
@@ -1376,18 +1536,21 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
                 <span class="seat-count" id="seat0Count">13</span>
                 <span class="seat-score" id="seat0Score" dir="ltr">0</span>
               </div>
+              <span class="seat-pass" id="seat0Pass" hidden></span>
               <span id="comboPreview" class="combo-preview" aria-live="polite"></span>
+              <div class="self-tools">
+                <button id="sortBtn" type="button" class="mini-btn table-mini-btn" data-text="sortRank">Sort</button>
+                <button id="clearSelBtn" type="button" class="mini-btn table-mini-btn" data-text="deselect">Clear</button>
+              </div>
             </div>
 
             <div id="playerHand" class="player-hand" role="group" aria-label="Your hand"></div>
 
-            <!-- Action Row -->
+            <!-- Action Row (3 primary combat buttons) -->
             <div class="hand-actions">
               <button id="playBtn" type="button" class="act-btn primary" data-text="play">Play</button>
               <button id="passBtn" type="button" class="act-btn" data-text="pass">Pass</button>
               <button id="hintBtn" type="button" class="act-btn" data-text="hint">Hint</button>
-              <button id="sortBtn" type="button" class="act-btn" data-text="sortRank">Sort</button>
-              <button id="clearSelBtn" type="button" class="act-btn subtle" data-text="deselect">Clear</button>
             </div>
           </div>
 
@@ -1528,7 +1691,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           <button type="button" class="seg-btn" data-mode="p2p" data-text="modeP2P">Online P2P</button>
         </div>
         <div id="seatConfigBox" class="seat-config-box"></div>
-        <div class="field-row">
+        <div id="assistPolicyRow" class="field-row">
           <label for="assistPolicySelect" data-text="assistPolicy">Computer assist</label>
           <select id="assistPolicySelect" class="ctrl-select">
             <option value="off" data-text="assistOff">Off</option>
@@ -1553,6 +1716,7 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           </div>
           <div id="p2pRoomInfo" class="p2p-room-info" hidden></div>
           <div class="p2p-leave-row" id="p2pLeaveRow" hidden>
+            <button id="p2pInviteBtn" type="button" class="mini-btn primary-mini" data-text="inviteQr">Invite / QR</button>
             <button id="leaveToAiBtn" type="button" class="mini-btn" data-text="leaveToAi">Leave (Handover to AI)</button>
             <button id="disconnectBtn" type="button" class="mini-btn" data-text="disconnect">Close Room</button>
           </div>
@@ -1567,68 +1731,56 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
           <button type="button" class="seg-btn" data-preset="hk" data-text="presetHK">Hong Kong</button>
           <button type="button" class="seg-btn" data-preset="casual" data-text="presetCasual">Casual</button>
         </div>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="ruleFirstLead">First lead</span>
-            <select id="rFirstLead" class="ctrl-select">
-              <option value="club3" data-text="leadClub3">♣3 always</option>
-              <option value="lastWinner" data-text="leadWinner">Prev winner</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleSuitOrder">Suit order</span>
-            <select id="rSuitOrder" class="ctrl-select">
-              <option value="cdhs">♣ &lt; ♦ &lt; ♥ &lt; ♠</option>
-              <option value="dchs">♦ &lt; ♣ &lt; ♥ &lt; ♠</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleStraight">Straights</span>
-            <select id="rStraightRule" class="ctrl-select">
-              <option value="taiwan" data-text="stTaiwan">23456 max, A2345 min</option>
-              <option value="hk" data-text="stHK">23456 &gt; A2345 &gt; TJQKA</option>
-              <option value="no2" data-text="stNo2">No 2s (34567–TJQKA)</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleStraightCmp">Straight tie-break</span>
-            <select id="rStraightCmp" class="ctrl-select">
-              <option value="topCard" data-text="cmpTop">Key card suit</option>
-              <option value="maxSuit" data-text="cmpMax">Max card suit</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleMonsterBeat">Monster beats</span>
-            <select id="rMonsterBeat" class="ctrl-select">
-              <option value="singleAndFive" data-text="monSingleFive">Single (incl. 2) &amp; 5-card</option>
-              <option value="any" data-text="monAny">Any non-monster</option>
-              <option value="fiveOnly" data-text="monFive">5-card only</option>
-            </select>
-          </label>
-          <label class="field-check"><span data-text="ruleScoreMode">Scoring</span>
-            <select id="rScoreMode" class="ctrl-select">
-              <option value="taiwan" data-text="scTaiwan">Taiwan (×1/2/3/4)</option>
-              <option value="hk" data-text="scHK">HK (×1/2/3/4)</option>
-              <option value="simple" data-text="scSimple">Simple (1× cards)</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="rFlush" type="checkbox"><span data-text="ruleFlush">Plain flush (5-card)</span></label>
-          <label class="switch-row"><input id="rTriple" type="checkbox"><span data-text="ruleTriple">Standalone triple</span></label>
-          <label class="switch-row"><input id="rMonsterChain" type="checkbox" checked><span data-text="ruleMonsterChain">Straight flush &gt; Four</span></label>
-          <label class="switch-row"><input id="rTopGuard" type="checkbox"><span data-text="ruleTopGuard">Force highest vs 1 card</span></label>
-          <label class="switch-row"><input id="rDouble2" type="checkbox" checked><span data-text="ruleDouble2">×2 per remaining 2</span></label>
-          <label class="switch-row"><input id="rShutout" type="checkbox" checked><span data-text="ruleShutout">Shutout ×2 (13 left)</span></label>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <h3 data-text="appearance">Appearance</h3>
-        <div class="rules-grid">
-          <label class="field-check"><span data-text="feltTheme">Table felt</span>
-            <select id="feltSelect" class="ctrl-select">
-              <option value="pine" data-text="feltPine">Pine Green</option>
-              <option value="linen" data-text="feltLinen">Warm Linen</option>
-              <option value="navy" data-text="feltNavy">Deep Navy</option>
-              <option value="dark" data-text="feltDark">Low-Glare Dark</option>
-            </select>
-          </label>
-          <label class="switch-row"><input id="fourColorToggle" type="checkbox"><span data-text="fourColor">4-Color suits (colorblind-friendly)</span></label>
-        </div>
+        <details id="customRulesDetails" class="rules-details">
+          <summary data-text="customRules">Customize detailed rules (12)</summary>
+          <div class="rules-grid">
+            <label class="field-check"><span data-text="ruleFirstLead">First lead</span>
+              <select id="rFirstLead" class="ctrl-select">
+                <option value="club3" data-text="leadClub3">♣3 always</option>
+                <option value="lastWinner" data-text="leadWinner">Prev winner</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleSuitOrder">Suit order</span>
+              <select id="rSuitOrder" class="ctrl-select">
+                <option value="cdhs">♣ &lt; ♦ &lt; ♥ &lt; ♠</option>
+                <option value="dchs">♦ &lt; ♣ &lt; ♥ &lt; ♠</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleStraight">Straights</span>
+              <select id="rStraightRule" class="ctrl-select">
+                <option value="taiwan" data-text="stTaiwan">23456 max, A2345 min</option>
+                <option value="hk" data-text="stHK">23456 &gt; A2345 &gt; TJQKA</option>
+                <option value="no2" data-text="stNo2">No 2s (34567–TJQKA)</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleStraightCmp">Straight tie-break</span>
+              <select id="rStraightCmp" class="ctrl-select">
+                <option value="topCard" data-text="cmpTop">Key card suit</option>
+                <option value="maxSuit" data-text="cmpMax">Max card suit</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleMonsterBeat">Monster beats</span>
+              <select id="rMonsterBeat" class="ctrl-select">
+                <option value="singleAndFive" data-text="monSingleFive">Single (incl. 2) &amp; 5-card</option>
+                <option value="any" data-text="monAny">Any non-monster</option>
+                <option value="fiveOnly" data-text="monFive">5-card only</option>
+              </select>
+            </label>
+            <label class="field-check"><span data-text="ruleScoreMode">Scoring</span>
+              <select id="rScoreMode" class="ctrl-select">
+                <option value="taiwan" data-text="scTaiwan">Taiwan (×1/2/3/4)</option>
+                <option value="hk" data-text="scHK">HK (×1/2/3/4)</option>
+                <option value="simple" data-text="scSimple">Simple (1× cards)</option>
+              </select>
+            </label>
+            <label class="switch-row"><input id="rFlush" type="checkbox"><span data-text="ruleFlush">Plain flush (5-card)</span></label>
+            <label class="switch-row"><input id="rTriple" type="checkbox"><span data-text="ruleTriple">Standalone triple</span></label>
+            <label class="switch-row"><input id="rMonsterChain" type="checkbox" checked><span data-text="ruleMonsterChain">Straight flush &gt; Four</span></label>
+            <label class="switch-row"><input id="rTopGuard" type="checkbox"><span data-text="ruleTopGuard">Force highest vs 1 card</span></label>
+            <label class="switch-row"><input id="rDouble2" type="checkbox" checked><span data-text="ruleDouble2">×2 per remaining 2</span></label>
+            <label class="switch-row"><input id="rShutout" type="checkbox" checked><span data-text="ruleShutout">Shutout ×2 (13 left)</span></label>
+          </div>
+        </details>
       </div>
     </div>
     <div class="modal-actions">
@@ -1674,9 +1826,11 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
     </div>
     <div class="share-content">
       <p id="shareDesc" class="share-desc"></p>
+      <div id="shareReportBox" class="share-report-box" hidden></div>
       <div id="shareQrBox" class="qr-box" aria-label="QR Code"></div>
       <input id="shareUrlInput" class="text-input share-url" type="text" readonly aria-label="Share link">
       <div class="modal-actions wrap">
+        <button id="shareCopyReportBtn" type="button" class="act-btn primary" data-text="copyReport" hidden>Copy Report</button>
         <button id="shareCopyLinkBtn" type="button" class="act-btn primary" data-text="copyLink">Copy Link</button>
         <button id="shareCopyRecordBtn" type="button" class="act-btn" data-text="copyRecord">Copy Record</button>
         <button id="shareNativeBtn" type="button" class="act-btn" data-text="nativeShare" hidden>System Share</button>
@@ -1694,6 +1848,9 @@ html[data-felt="linen"] .combo-preview { color: #38574a; }
       <section class="help-pref">
         <h3 data-text="appearance">Appearance</h3>
         <div class="rules-grid">
+          <label class="field-check"><span data-text="language">Language</span>
+            <select id="language" class="ctrl-select lang-select" aria-label="Language"></select>
+          </label>
           <label class="field-check"><span data-text="feltTheme">Table felt</span>
             <select id="helpFeltSelect" class="ctrl-select">
               <option value="pine" data-text="feltPine">Pine Green</option>
@@ -1759,7 +1916,7 @@ SOFTWARE.</pre></details>
   <!-- Non-shifting Top-Layer Manual Popover Toast -->
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -2006,7 +2163,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Tap New again to restart this round.",
+    "confirmResetScores": "Tap Reset again to clear scores.",
+    "backToResult": "Show Result",
+    "customRules": "Customize detailed rules (12)",
+    "inviteQr": "Invite / QR",
+    "copyReport": "Copy Report",
+    "battleReport": "Big Two ({rule}) Round {r}: {winner} won ({score})! Play same rules → {url}"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -2249,7 +2413,14 @@ const messages = {
     "fatalTitle": "發生未預期錯誤",
     "resetAndReload": "重設並重新載入",
     "reloadOnly": "重新載入",
-    "scoreResetDone": "累計計分板已歸零。"
+    "scoreResetDone": "累計計分板已歸零。",
+    "confirmNewRound": "再點一次「新局」確認重新發牌。",
+    "confirmResetScores": "再點一次「歸零」確認清除戰績。",
+    "backToResult": "查看結算",
+    "customRules": "自訂細項規則（12 項）",
+    "inviteQr": "邀請連結 / QR",
+    "copyReport": "複製戰報",
+    "battleReport": "大老二（{rule}）第 {r} 局：{winner} 獲勝（{score} 分）！同規則來一局 → {url}"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2492,7 +2663,14 @@ const messages = {
     "fatalTitle": "发生意外错误",
     "resetAndReload": "重置并重新加载",
     "reloadOnly": "重新加载",
-    "scoreResetDone": "计分板已归零。"
+    "scoreResetDone": "计分板已归零。",
+    "confirmNewRound": "再点一次「新局」确认重新发牌。",
+    "confirmResetScores": "再点一次「清零」确认清除战绩。",
+    "backToResult": "查看结算",
+    "customRules": "自定义细项规则（12 项）",
+    "inviteQr": "邀请链接 / QR",
+    "copyReport": "复制战报",
+    "battleReport": "大老二（{rule}）第 {r} 局：{winner} 获胜（{score} 分）！同规则来一局 → {url}"
   },
   "ja": {
     "name": "日本語",
@@ -2735,7 +2913,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "もう一度「新規」を押すと再配牌します。",
+    "confirmResetScores": "もう一度「リセット」を押すとスコアを消去します。",
+    "backToResult": "結果を表示",
+    "customRules": "詳細ルール設定（12項目）",
+    "inviteQr": "招待リンク / QR",
+    "copyReport": "戦績をコピー",
+    "battleReport": "ビッグツー（{rule}）第{r}局：{winner}が勝利（{score}）！同じルールで対戦 → {url}"
   },
   "ko": {
     "name": "한국어",
@@ -2978,7 +3163,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "새 게임을 한 번 더 누르면 다시 시작합니다.",
+    "confirmResetScores": "초기화를 한 번 더 누르면 점수가 지워집니다.",
+    "backToResult": "결과 보기",
+    "customRules": "세부 규칙 설정 (12개)",
+    "inviteQr": "초대 링크 / QR",
+    "copyReport": "전적 복사",
+    "battleReport": "빅투({rule}) {r}라운드: {winner} 승리({score})! 같은 규칙으로 한 판 → {url}"
   },
   "es": {
     "name": "Español",
@@ -3221,7 +3413,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Pulsa Nuevo otra vez para reiniciar la ronda.",
+    "confirmResetScores": "Pulsa Reiniciar otra vez para borrar el marcador.",
+    "backToResult": "Ver resultado",
+    "customRules": "Personalizar reglas detalladas (12)",
+    "inviteQr": "Invitar / QR",
+    "copyReport": "Copiar resumen",
+    "battleReport": "Big Two ({rule}) Ronda {r}: ¡ganó {winner} ({score})! Juega con estas reglas → {url}"
   },
   "pt": {
     "name": "Português",
@@ -3464,7 +3663,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Toque em Novo novamente para reiniciar a rodada.",
+    "confirmResetScores": "Toque em Zerar novamente para limpar o placar.",
+    "backToResult": "Ver resultado",
+    "customRules": "Personalizar regras detalhadas (12)",
+    "inviteQr": "Convidar / QR",
+    "copyReport": "Copiar resumo",
+    "battleReport": "Big Two ({rule}) Rodada {r}: {winner} venceu ({score})! Jogue nas mesmas regras → {url}"
   },
   "fr": {
     "name": "Français",
@@ -3707,7 +3913,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Appuyez encore sur Nouveau pour relancer la manche.",
+    "confirmResetScores": "Appuyez encore sur Réinitialiser pour effacer les scores.",
+    "backToResult": "Voir le résultat",
+    "customRules": "Personnaliser les règles détaillées (12)",
+    "inviteQr": "Inviter / QR",
+    "copyReport": "Copier le bilan",
+    "battleReport": "Big Two ({rule}) Manche {r} : {winner} gagne ({score}) ! Jouez avec ces règles → {url}"
   },
   "de": {
     "name": "Deutsch",
@@ -3950,7 +4163,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Erneut auf Neu tippen, um die Runde neu zu starten.",
+    "confirmResetScores": "Erneut auf Zurücksetzen tippen, um Punkte zu löschen.",
+    "backToResult": "Ergebnis zeigen",
+    "customRules": "Detailregeln anpassen (12)",
+    "inviteQr": "Einladen / QR",
+    "copyReport": "Bericht kopieren",
+    "battleReport": "Big Two ({rule}) Runde {r}: {winner} gewinnt ({score})! Gleiche Regeln spielen → {url}"
   },
   "it": {
     "name": "Italiano",
@@ -4193,7 +4413,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Tocca di nuovo Nuova per riavviare la mano.",
+    "confirmResetScores": "Tocca di nuovo Azzera per cancellare i punteggi.",
+    "backToResult": "Mostra risultato",
+    "customRules": "Personalizza regole dettagliate (12)",
+    "inviteQr": "Invita / QR",
+    "copyReport": "Copia riepilogo",
+    "battleReport": "Big Two ({rule}) Mano {r}: ha vinto {winner} ({score})! Gioca con queste regole → {url}"
   },
   "ru": {
     "name": "Русский",
@@ -4436,7 +4663,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Нажмите «Новая» ещё раз, чтобы перезапустить раунд.",
+    "confirmResetScores": "Нажмите «Сброс» ещё раз, чтобы очистить счёт.",
+    "backToResult": "Показать итог",
+    "customRules": "Подробные правила (12)",
+    "inviteQr": "Пригласить / QR",
+    "copyReport": "Копировать отчёт",
+    "battleReport": "Big Two ({rule}) Раунд {r}: победил {winner} ({score})! Сыграть по этим правилам → {url}"
   },
   "tr": {
     "name": "Türkçe",
@@ -4679,7 +4913,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Bu turu yeniden başlatmak için Yeni tuşuna tekrar dokunun.",
+    "confirmResetScores": "Skorları temizlemek için Sıfırla tuşuna tekrar dokunun.",
+    "backToResult": "Sonucu Göster",
+    "customRules": "Ayrıntılı kuralları özelleştir (12)",
+    "inviteQr": "Davet / QR",
+    "copyReport": "Raporu Kopyala",
+    "battleReport": "Big Two ({rule}) Tur {r}: {winner} kazandı ({score})! Aynı kurallarla oyna → {url}"
   },
   "ar": {
     "name": "العربية",
@@ -4922,7 +5163,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "اضغط جديد مرة أخرى لإعادة بدء الجولة.",
+    "confirmResetScores": "اضغط إعادة تعيين مرة أخرى لمسح النقاط.",
+    "backToResult": "عرض النتيجة",
+    "customRules": "تخصيص القواعد التفصيلية (12)",
+    "inviteQr": "دعوة / QR",
+    "copyReport": "نسخ التقرير",
+    "battleReport": "Big Two ({rule}) الجولة {r}: فاز {winner} ({score})! العب بنفس القواعد ← {url}"
   },
   "hi": {
     "name": "हिन्दी",
@@ -5165,7 +5413,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "यह राउंड फिर से शुरू करने के लिए नया पर दोबारा टैप करें।",
+    "confirmResetScores": "स्कोर साफ़ करने के लिए रीसेट पर दोबारा टैप करें।",
+    "backToResult": "परिणाम देखें",
+    "customRules": "विस्तृत नियम बदलें (12)",
+    "inviteQr": "आमंत्रण / QR",
+    "copyReport": "रिपोर्ट कॉपी करें",
+    "battleReport": "Big Two ({rule}) राउंड {r}: {winner} जीते ({score})! इन्हीं नियमों से खेलें → {url}"
   },
   "bn": {
     "name": "বাংলা",
@@ -5408,7 +5663,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "এই রাউন্ড পুনরায় শুরু করতে আবার নতুন চাপুন।",
+    "confirmResetScores": "স্কোর মুছতে আবার রিসেট চাপুন।",
+    "backToResult": "ফলাফল দেখুন",
+    "customRules": "বিস্তারিত নিয়ম কাস্টমাইজ (12)",
+    "inviteQr": "আমন্ত্রণ / QR",
+    "copyReport": "রিপোর্ট কপি করুন",
+    "battleReport": "Big Two ({rule}) রাউন্ড {r}: {winner} জিতেছেন ({score})! একই নিয়মে খেলুন → {url}"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -5651,7 +5913,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Ketuk Baru lagi untuk memulai ulang ronde ini.",
+    "confirmResetScores": "Ketuk Reset lagi untuk menghapus skor.",
+    "backToResult": "Lihat Hasil",
+    "customRules": "Sesuaikan aturan rinci (12)",
+    "inviteQr": "Undang / QR",
+    "copyReport": "Salin Laporan",
+    "battleReport": "Big Two ({rule}) Ronde {r}: {winner} menang ({score})! Main aturan sama → {url}"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5894,7 +6163,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "Chạm Ván mới lần nữa để chia lại ván này.",
+    "confirmResetScores": "Chạm Đặt lại lần nữa để xoá bảng điểm.",
+    "backToResult": "Xem kết quả",
+    "customRules": "Tuỳ chỉnh luật chi tiết (12)",
+    "inviteQr": "Mời / QR",
+    "copyReport": "Chép báo cáo",
+    "battleReport": "Big Two ({rule}) Ván {r}: {winner} thắng ({score})! Chơi cùng luật → {url}"
   },
   "th": {
     "name": "ไทย",
@@ -6137,7 +6413,14 @@ const messages = {
     "fatalTitle": "Unexpected error",
     "resetAndReload": "Reset & Reload",
     "reloadOnly": "Reload",
-    "scoreResetDone": "Scoreboard cleared."
+    "scoreResetDone": "Scoreboard cleared.",
+    "confirmNewRound": "แตะ ใหม่ อีกครั้งเพื่อเริ่มตานี้ใหม่",
+    "confirmResetScores": "แตะ รีเซ็ต อีกครั้งเพื่อล้างคะแนน",
+    "backToResult": "ดูผลลัพธ์",
+    "customRules": "ปรับแต่งกติกาละเอียด (12)",
+    "inviteQr": "เชิญ / QR",
+    "copyReport": "คัดลอกสรุปผล",
+    "battleReport": "Big Two ({rule}) ตาที่ {r}: {winner} ชนะ ({score})! เล่นกติกาเดียวกัน → {url}"
   }
 };
 
@@ -9291,7 +9574,7 @@ if (typeof module !== 'undefined' && module.exports) {
  *   - Online P2P (4-char room, QR, up to 8 spectators, Mental Poker SRA, reconnect, key handover)
  *   - Real-time Assistant ("◎ Eval") with opponentLevel calibration + room consent policy
  *   - Full variants synced to URL hash, record export/import, puzzles, and P2P room
- *   - Dual-pane desktop / 3-tab full-viewport mobile preserving card selections
+ *   - Dual-pane desktop / 4-tab full-viewport mobile preserving card selections
  *   - Safe persistent storage wrapper (schemaVersion: 1, solo/multi separated) + fatal error escape hatch
  * Zero external dependencies. MIT License (c) 2026 TaiOne.
  */
@@ -9381,6 +9664,31 @@ if (typeof module !== 'undefined' && module.exports) {
   let pendingUndoActive = false;
   let reviewOverlayHidden = false;
   let controllerEpoch = 0;
+  let lastShareReport = '';
+  const confirmTimers = new Map();
+
+  function clearConfirm(key, btnIds) {
+    if (confirmTimers.has(key)) {
+      clearTimeout(confirmTimers.get(key));
+      confirmTimers.delete(key);
+    }
+    for (const id of btnIds) $(id)?.classList.remove('confirm-danger');
+  }
+
+  function requestTwoStepConfirm(key, btnIds, toastKey, onConfirm) {
+    if (confirmTimers.has(key)) {
+      clearConfirm(key, btnIds);
+      onConfirm();
+      return;
+    }
+    for (const id of btnIds) $(id)?.classList.add('confirm-danger');
+    showToast(t(toastKey));
+    const timer = setTimeout(() => {
+      confirmTimers.delete(key);
+      for (const id of btnIds) $(id)?.classList.remove('confirm-danger');
+    }, 3200);
+    confirmTimers.set(key, timer);
+  }
 
   // P2P State
   let transport = null;
@@ -9573,14 +9881,10 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function applyAppearance() {
     document.documentElement.dataset.felt = prefs.felt || 'pine';
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      const el = $(id);
-      if (el) el.value = prefs.felt || 'pine';
-    }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      const el = $(id);
-      if (el) el.checked = Boolean(prefs.fourColor);
-    }
+    const feltEl = $('helpFeltSelect');
+    if (feltEl) feltEl.value = prefs.felt || 'pine';
+    const fcEl = $('helpFourColor');
+    if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
   }
 
   function isEvalAllowed() {
@@ -9943,8 +10247,17 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function renderSeats() {
     const totals = currentTotals();
-    // Map relative seats to UI positions: 0=bottom(self/viewingSeat), 1=right(next), 2=top, 3=left
-    // Visually: Big Two counter-clockwise / clockwise order: Seat 0 bottom, Seat 1 left, Seat 2 top, Seat 3 right
+    // Determine which seats passed since the last play in the current trick
+    const passedSeats = new Set();
+    if (gameState.phase === 'playing' && gameState.lastPlay && Array.isArray(gameState.history)) {
+      for (let i = gameState.history.length - 1; i >= 0; i--) {
+        const h = gameState.history[i];
+        if (h.action === 'play') break;
+        if (h.action === 'pass') passedSeats.add(h.seat);
+      }
+    }
+
+    // Map relative seats to UI positions: 0=bottom(self/viewingSeat), 1=left, 2=top, 3=right
     for (let rel = 0; rel < 4; rel++) {
       const realSeat = isSpectator ? rel : (viewingSeat + rel) % 4;
       const el = $('seat' + rel);
@@ -9953,6 +10266,7 @@ if (typeof module !== 'undefined' && module.exports) {
       const cntEl = $('seat' + rel + 'Count');
       const scEl = $('seat' + rel + 'Score');
       const alertEl = $('seat' + rel + 'Alert');
+      const passEl = $('seat' + rel + 'Pass');
       const backsEl = $('seat' + rel + 'Backs');
       if (!el || !nameEl) continue;
 
@@ -9975,6 +10289,11 @@ if (typeof module !== 'undefined' && module.exports) {
         } else {
           alertEl.hidden = true;
         }
+      }
+      if (passEl) {
+        const showPass = passedSeats.has(realSeat);
+        passEl.hidden = !showPass;
+        if (showPass) passEl.textContent = t('passed');
       }
       if (backsEl && rel > 0) {
         backsEl.replaceChildren();
@@ -10287,9 +10606,17 @@ if (typeof module !== 'undefined' && module.exports) {
     const tag = $('evalStatusTag');
     const body = $('evalBody');
     const btn = $('evalToggleBtn');
+    const mBtn = $('mEvalBtn');
     const allowed = isEvalAllowed();
-    btn.setAttribute('aria-pressed', String(Boolean(prefs.evalOn && allowed)));
-    btn.disabled = !allowed;
+    const pressed = String(Boolean(prefs.evalOn && allowed));
+    if (btn) {
+      btn.setAttribute('aria-pressed', pressed);
+      btn.disabled = !allowed;
+    }
+    if (mBtn) {
+      mBtn.setAttribute('aria-pressed', pressed);
+      mBtn.disabled = !allowed;
+    }
 
     if (!allowed) {
       tag.textContent = t('evalLocked');
@@ -10379,31 +10706,22 @@ if (typeof module !== 'undefined' && module.exports) {
       list.append(li);
     }
     body.append(list);
-
-    const rtTitle = document.createElement('div');
-    rtTitle.className = 'hint-note';
-    rtTitle.textContent = t('evalRemaining');
-    body.append(rtTitle);
-
-    const grid = document.createElement('div');
-    grid.className = 'rank-tracker';
-    for (const cell of lastEval.remainingByRank) {
-      const d = document.createElement('div');
-      d.className = 'rt-cell' + (cell.unseen === 0 ? ' zero' : '');
-      const st = document.createElement('strong');
-      st.textContent = cell.label;
-      d.append(st, document.createTextNode(String(cell.unseen)));
-      grid.append(d);
-    }
-    body.append(grid);
   }
 
   function renderResultOverlay() {
     const ov = $('roundResult');
-    if (gameState.phase !== 'ended' || reviewOverlayHidden) {
+    const retBar = $('reviewReturnBar');
+    if (gameState.phase !== 'ended') {
       ov.hidden = true;
+      if (retBar) retBar.hidden = true;
       return;
     }
+    if (reviewOverlayHidden) {
+      ov.hidden = true;
+      if (retBar) retBar.hidden = false;
+      return;
+    }
+    if (retBar) retBar.hidden = true;
     ov.hidden = false;
     $('resultHeadline').textContent = t('roundComplete');
     $('resultSub').textContent = t('winnerText', { name: gameState.seatNames[gameState.winner], r: gameState.roundNo });
@@ -10461,7 +10779,9 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function renderToolbarState() {
-    $('undoBtn').disabled = undoStack.length === 0 || isSpectator;
+    const undoDisabled = undoStack.length === 0 || isSpectator;
+    $('undoBtn').disabled = undoDisabled;
+    if ($('mUndoBtn')) $('mUndoBtn').disabled = undoDisabled;
     $('redoBtn').disabled = redoStack.length === 0 || isSpectator;
   }
 
@@ -10874,13 +11194,46 @@ if (typeof module !== 'undefined' && module.exports) {
     return base + (qs ? '?' + qs : '') + hash;
   }
 
-  function openShareDialog(overrideHash, overrideDesc) {
+  function buildBattleReport(url) {
+    if (!gameState || gameState.phase !== 'ended') return '';
+    const winnerIdx = gameState.winner ?? 0;
+    const winnerName = gameState.seatNames[winnerIdx] || t('you');
+    const rawScore = gameState.roundScores?.[winnerIdx] || 0;
+    const scoreStr = (rawScore > 0 ? '+' : '') + rawScore;
+    return t('battleReport', {
+      rule: ruleSummaryLabel(),
+      r: gameState.roundNo || 1,
+      winner: winnerName,
+      score: scoreStr,
+      url
+    });
+  }
+
+  function openShareDialog(overrideHash, overrideDesc, opts) {
     const baseUrl = buildShareUrl();
     const url = overrideHash ? (baseUrl.split('#')[0] + '#' + overrideHash) : baseUrl;
     $('shareUrlInput').value = url;
     $('shareDesc').textContent = overrideDesc || (playMode === 'p2p' && p2pRoomCode
       ? t('shareDescRoom', { code: p2pRoomCode })
       : (gameState?.puzzleId ? t('shareDescPuzzle') : t('shareDescDefault')));
+
+    const reportBox = $('shareReportBox');
+    const copyReportBtn = $('shareCopyReportBtn');
+    const copyLinkBtn = $('shareCopyLinkBtn');
+    lastShareReport = (opts && opts.includeReport) ? buildBattleReport(url) : '';
+    if (reportBox && copyReportBtn) {
+      if (lastShareReport) {
+        reportBox.textContent = lastShareReport;
+        reportBox.hidden = false;
+        copyReportBtn.hidden = false;
+        copyLinkBtn?.classList.remove('primary');
+      } else {
+        reportBox.hidden = true;
+        copyReportBtn.hidden = true;
+        copyLinkBtn?.classList.add('primary');
+      }
+    }
+
     const qrBox = $('shareQrBox');
     qrBox.replaceChildren();
     if (typeof window.QrEncode === 'function') {
@@ -10966,7 +11319,7 @@ if (typeof module !== 'undefined' && module.exports) {
     };
 
     $('shareBtn').onclick = () => openShareDialog();
-    $('resultShareBtn').onclick = () => openShareDialog();
+    $('resultShareBtn').onclick = () => openShareDialog(null, null, { includeReport: true });
     $('help').onclick = () => $('helpDialog').showModal();
     $('close').onclick = () => $('helpDialog').close();
 
@@ -10991,9 +11344,7 @@ if (typeof module !== 'undefined' && module.exports) {
     };
     $('clearSelBtn').onclick = () => { selectedCards.clear(); renderHand(); };
 
-    $('undoBtn').onclick = handleUndo;
-    $('redoBtn').onclick = handleRedo;
-    $('evalToggleBtn').onclick = () => {
+    const toggleEval = () => {
       if (!isEvalAllowed()) return;
       prefs.evalOn = !prefs.evalOn;
       savePrefs();
@@ -11003,17 +11354,55 @@ if (typeof module !== 'undefined' && module.exports) {
       renderHand();
       renderCenter();
     };
-    $('newRoundBtn').onclick = () => startNewRound();
+    const handleNewRoundClick = () => {
+      const inProgress = gameState && gameState.phase === 'playing' && gameState.history.length > 0;
+      if (inProgress) {
+        requestTwoStepConfirm('newRound', ['newRoundBtn', 'mNewBtn'], 'confirmNewRound', () => startNewRound());
+      } else {
+        clearConfirm('newRound', ['newRoundBtn', 'mNewBtn']);
+        startNewRound();
+      }
+    };
+    const openModeDialog = () => {
+      syncRuleInputsFromState(rules);
+      renderSeatConfigUI();
+      $('assistPolicySelect').value = assistPolicy;
+      if ($('assistPolicyRow')) $('assistPolicyRow').hidden = playMode === 'solo';
+      $('p2pLobbyBox').hidden = playMode !== 'p2p';
+      document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === playMode));
+      $('modeDialog').showModal();
+    };
+
+    $('undoBtn').onclick = handleUndo;
+    $('redoBtn').onclick = handleRedo;
+    $('evalToggleBtn').onclick = toggleEval;
+    $('newRoundBtn').onclick = handleNewRoundClick;
+    if ($('mUndoBtn')) $('mUndoBtn').onclick = handleUndo;
+    if ($('mEvalBtn')) $('mEvalBtn').onclick = toggleEval;
+    if ($('mNewBtn')) $('mNewBtn').onclick = handleNewRoundClick;
+    if ($('mModeBtn')) $('mModeBtn').onclick = openModeDialog;
+
     $('resultNextBtn').onclick = () => startNewRound();
     $('resultReplayBtn').onclick = () => { reviewOverlayHidden = true; renderResultOverlay(); };
+    if ($('reviewShowResultBtn')) $('reviewShowResultBtn').onclick = () => { reviewOverlayHidden = false; renderResultOverlay(); };
+    if ($('reviewNextBtn')) $('reviewNextBtn').onclick = () => startNewRound();
 
     $('resetScoreBtn').onclick = () => {
-      if (isMultiScoreMode()) { prefs.multiScores = [0, 0, 0, 0]; prefs.multiRounds = 0; }
-      else { prefs.soloScores = [0, 0, 0, 0]; prefs.soloRounds = 0; }
-      savePrefs();
-      renderScoreboard();
-      renderSeats();
-      showToast(t('scoreResetDone'));
+      const totals = currentTotals();
+      const hasScores = totals.some(v => v !== 0);
+      const doReset = () => {
+        if (isMultiScoreMode()) { prefs.multiScores = [0, 0, 0, 0]; prefs.multiRounds = 0; }
+        else { prefs.soloScores = [0, 0, 0, 0]; prefs.soloRounds = 0; }
+        savePrefs();
+        renderScoreboard();
+        renderSeats();
+        showToast(t('scoreResetDone'));
+      };
+      if (hasScores) {
+        requestTwoStepConfirm('resetScores', ['resetScoreBtn'], 'confirmResetScores', doReset);
+      } else {
+        doReset();
+      }
     };
 
     $('puzzleHintBtn').onclick = () => {
@@ -11070,19 +11459,13 @@ if (typeof module !== 'undefined' && module.exports) {
     };
 
     // Mode dialog
-    $('modeBtn').onclick = () => {
-      syncRuleInputsFromState(rules);
-      renderSeatConfigUI();
-      $('assistPolicySelect').value = assistPolicy;
-      $('p2pLobbyBox').hidden = playMode !== 'p2p';
-      document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === playMode));
-      $('modeDialog').showModal();
-    };
+    $('modeBtn').onclick = openModeDialog;
     document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => {
       b.onclick = () => {
         const m = b.dataset.mode;
         document.querySelectorAll('#modeSegRow .seg-btn').forEach(x => x.classList.toggle('active', x === b));
         $('p2pLobbyBox').hidden = m !== 'p2p';
+        if ($('assistPolicyRow')) $('assistPolicyRow').hidden = m === 'solo';
         if (m === 'local') {
           seatTypes = ['human', 'human', 'ai', 'ai'];
           renderSeatConfigUI();
@@ -11124,6 +11507,12 @@ if (typeof module !== 'undefined' && module.exports) {
       if (code.length !== 4) { showToast('Enter 4-char room code'); return; }
       startP2PRoom({ isHost: false, roomCode: code, role: 'spectator' });
     };
+    if ($('p2pInviteBtn')) {
+      $('p2pInviteBtn').onclick = () => {
+        $('modeDialog').close();
+        openShareDialog();
+      };
+    }
     $('leaveToAiBtn').onclick = () => {
       if (transport) { transport.leaveVoluntarily(); transport = null; }
       cleanup({ closeTransport: true });
@@ -11141,16 +11530,16 @@ if (typeof module !== 'undefined' && module.exports) {
       renderAll();
     };
 
-    // Appearance controls (both in Mode and Help dialogs)
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      $(id).onchange = e => {
+    // Appearance controls (in Help dialog)
+    if ($('helpFeltSelect')) {
+      $('helpFeltSelect').onchange = e => {
         prefs.felt = e.target.value;
         savePrefs();
         applyAppearance();
       };
     }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      $(id).onchange = e => {
+    if ($('helpFourColor')) {
+      $('helpFourColor').onchange = e => {
         prefs.fourColor = e.target.checked;
         savePrefs();
         applyAppearance();
@@ -11206,11 +11595,15 @@ if (typeof module !== 'undefined' && module.exports) {
     };
 
     // Share actions
+    if ($('shareCopyReportBtn')) $('shareCopyReportBtn').onclick = () => copyText(lastShareReport || $('shareUrlInput').value);
     $('shareCopyLinkBtn').onclick = () => copyText($('shareUrlInput').value);
     $('shareCopyRecordBtn').onclick = () => copyText(gameState ? Core.exportRecord(gameState, { includeHands: true }) : '');
     $('shareNativeBtn').onclick = () => {
       if (navigator.share) {
-        navigator.share({ title: t('appTitle'), url: $('shareUrlInput').value }).catch(() => {});
+        const shareData = lastShareReport
+          ? { title: t('appTitle'), text: lastShareReport, url: $('shareUrlInput').value }
+          : { title: t('appTitle'), url: $('shareUrlInput').value };
+        navigator.share(shareData).catch(() => {});
       }
     };
 
@@ -11226,12 +11619,43 @@ if (typeof module !== 'undefined' && module.exports) {
       renderAll();
     };
 
-    // Keyboard shortcuts: Esc closes modals, ? opens Help (never override Ctrl+S)
+    // Keyboard shortcuts: ? Help, Enter Play, P Pass, H Hint, S Sort, Ctrl/Cmd+Z Undo, Ctrl+Y/Shift+Z Forward (never override Ctrl+S)
     document.addEventListener('keydown', e => {
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) return;
+      const anyModalOpen = !!document.querySelector('dialog[open]');
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         const hd = $('helpDialog');
         if (!hd.open) hd.showModal();
+        return;
+      }
+      if (anyModalOpen || curtainLocked) return;
+
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if (key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          if (!$('undoBtn').disabled) handleUndo();
+        } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+          e.preventDefault();
+          if (!$('redoBtn').disabled) handleRedo();
+        }
+        return;
+      }
+      if (e.altKey) return;
+
+      if (e.key === 'Enter' && !$('playBtn').disabled) {
+        e.preventDefault();
+        $('playBtn').click();
+      } else if (key === 'p' && !$('passBtn').disabled) {
+        e.preventDefault();
+        $('passBtn').click();
+      } else if (key === 'h' && !$('hintBtn').disabled) {
+        e.preventDefault();
+        $('hintBtn').click();
+      } else if (key === 's') {
+        e.preventDefault();
+        $('sortBtn').click();
       }
     });
   }

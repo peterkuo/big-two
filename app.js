@@ -7,7 +7,7 @@
  *   - Online P2P (4-char room, QR, up to 8 spectators, Mental Poker SRA, reconnect, key handover)
  *   - Real-time Assistant ("◎ Eval") with opponentLevel calibration + room consent policy
  *   - Full variants synced to URL hash, record export/import, puzzles, and P2P room
- *   - Dual-pane desktop / 3-tab full-viewport mobile preserving card selections
+ *   - Dual-pane desktop / 4-tab full-viewport mobile preserving card selections
  *   - Safe persistent storage wrapper (schemaVersion: 1, solo/multi separated) + fatal error escape hatch
  * Zero external dependencies. MIT License (c) 2026 TaiOne.
  */
@@ -97,6 +97,31 @@
   let pendingUndoActive = false;
   let reviewOverlayHidden = false;
   let controllerEpoch = 0;
+  let lastShareReport = '';
+  const confirmTimers = new Map();
+
+  function clearConfirm(key, btnIds) {
+    if (confirmTimers.has(key)) {
+      clearTimeout(confirmTimers.get(key));
+      confirmTimers.delete(key);
+    }
+    for (const id of btnIds) $(id)?.classList.remove('confirm-danger');
+  }
+
+  function requestTwoStepConfirm(key, btnIds, toastKey, onConfirm) {
+    if (confirmTimers.has(key)) {
+      clearConfirm(key, btnIds);
+      onConfirm();
+      return;
+    }
+    for (const id of btnIds) $(id)?.classList.add('confirm-danger');
+    showToast(t(toastKey));
+    const timer = setTimeout(() => {
+      confirmTimers.delete(key);
+      for (const id of btnIds) $(id)?.classList.remove('confirm-danger');
+    }, 3200);
+    confirmTimers.set(key, timer);
+  }
 
   // P2P State
   let transport = null;
@@ -289,14 +314,10 @@
 
   function applyAppearance() {
     document.documentElement.dataset.felt = prefs.felt || 'pine';
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      const el = $(id);
-      if (el) el.value = prefs.felt || 'pine';
-    }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      const el = $(id);
-      if (el) el.checked = Boolean(prefs.fourColor);
-    }
+    const feltEl = $('helpFeltSelect');
+    if (feltEl) feltEl.value = prefs.felt || 'pine';
+    const fcEl = $('helpFourColor');
+    if (fcEl) fcEl.checked = Boolean(prefs.fourColor);
   }
 
   function isEvalAllowed() {
@@ -659,8 +680,17 @@
 
   function renderSeats() {
     const totals = currentTotals();
-    // Map relative seats to UI positions: 0=bottom(self/viewingSeat), 1=right(next), 2=top, 3=left
-    // Visually: Big Two counter-clockwise / clockwise order: Seat 0 bottom, Seat 1 left, Seat 2 top, Seat 3 right
+    // Determine which seats passed since the last play in the current trick
+    const passedSeats = new Set();
+    if (gameState.phase === 'playing' && gameState.lastPlay && Array.isArray(gameState.history)) {
+      for (let i = gameState.history.length - 1; i >= 0; i--) {
+        const h = gameState.history[i];
+        if (h.action === 'play') break;
+        if (h.action === 'pass') passedSeats.add(h.seat);
+      }
+    }
+
+    // Map relative seats to UI positions: 0=bottom(self/viewingSeat), 1=left, 2=top, 3=right
     for (let rel = 0; rel < 4; rel++) {
       const realSeat = isSpectator ? rel : (viewingSeat + rel) % 4;
       const el = $('seat' + rel);
@@ -669,6 +699,7 @@
       const cntEl = $('seat' + rel + 'Count');
       const scEl = $('seat' + rel + 'Score');
       const alertEl = $('seat' + rel + 'Alert');
+      const passEl = $('seat' + rel + 'Pass');
       const backsEl = $('seat' + rel + 'Backs');
       if (!el || !nameEl) continue;
 
@@ -691,6 +722,11 @@
         } else {
           alertEl.hidden = true;
         }
+      }
+      if (passEl) {
+        const showPass = passedSeats.has(realSeat);
+        passEl.hidden = !showPass;
+        if (showPass) passEl.textContent = t('passed');
       }
       if (backsEl && rel > 0) {
         backsEl.replaceChildren();
@@ -1003,9 +1039,17 @@
     const tag = $('evalStatusTag');
     const body = $('evalBody');
     const btn = $('evalToggleBtn');
+    const mBtn = $('mEvalBtn');
     const allowed = isEvalAllowed();
-    btn.setAttribute('aria-pressed', String(Boolean(prefs.evalOn && allowed)));
-    btn.disabled = !allowed;
+    const pressed = String(Boolean(prefs.evalOn && allowed));
+    if (btn) {
+      btn.setAttribute('aria-pressed', pressed);
+      btn.disabled = !allowed;
+    }
+    if (mBtn) {
+      mBtn.setAttribute('aria-pressed', pressed);
+      mBtn.disabled = !allowed;
+    }
 
     if (!allowed) {
       tag.textContent = t('evalLocked');
@@ -1095,31 +1139,22 @@
       list.append(li);
     }
     body.append(list);
-
-    const rtTitle = document.createElement('div');
-    rtTitle.className = 'hint-note';
-    rtTitle.textContent = t('evalRemaining');
-    body.append(rtTitle);
-
-    const grid = document.createElement('div');
-    grid.className = 'rank-tracker';
-    for (const cell of lastEval.remainingByRank) {
-      const d = document.createElement('div');
-      d.className = 'rt-cell' + (cell.unseen === 0 ? ' zero' : '');
-      const st = document.createElement('strong');
-      st.textContent = cell.label;
-      d.append(st, document.createTextNode(String(cell.unseen)));
-      grid.append(d);
-    }
-    body.append(grid);
   }
 
   function renderResultOverlay() {
     const ov = $('roundResult');
-    if (gameState.phase !== 'ended' || reviewOverlayHidden) {
+    const retBar = $('reviewReturnBar');
+    if (gameState.phase !== 'ended') {
       ov.hidden = true;
+      if (retBar) retBar.hidden = true;
       return;
     }
+    if (reviewOverlayHidden) {
+      ov.hidden = true;
+      if (retBar) retBar.hidden = false;
+      return;
+    }
+    if (retBar) retBar.hidden = true;
     ov.hidden = false;
     $('resultHeadline').textContent = t('roundComplete');
     $('resultSub').textContent = t('winnerText', { name: gameState.seatNames[gameState.winner], r: gameState.roundNo });
@@ -1177,7 +1212,9 @@
   }
 
   function renderToolbarState() {
-    $('undoBtn').disabled = undoStack.length === 0 || isSpectator;
+    const undoDisabled = undoStack.length === 0 || isSpectator;
+    $('undoBtn').disabled = undoDisabled;
+    if ($('mUndoBtn')) $('mUndoBtn').disabled = undoDisabled;
     $('redoBtn').disabled = redoStack.length === 0 || isSpectator;
   }
 
@@ -1590,13 +1627,46 @@
     return base + (qs ? '?' + qs : '') + hash;
   }
 
-  function openShareDialog(overrideHash, overrideDesc) {
+  function buildBattleReport(url) {
+    if (!gameState || gameState.phase !== 'ended') return '';
+    const winnerIdx = gameState.winner ?? 0;
+    const winnerName = gameState.seatNames[winnerIdx] || t('you');
+    const rawScore = gameState.roundScores?.[winnerIdx] || 0;
+    const scoreStr = (rawScore > 0 ? '+' : '') + rawScore;
+    return t('battleReport', {
+      rule: ruleSummaryLabel(),
+      r: gameState.roundNo || 1,
+      winner: winnerName,
+      score: scoreStr,
+      url
+    });
+  }
+
+  function openShareDialog(overrideHash, overrideDesc, opts) {
     const baseUrl = buildShareUrl();
     const url = overrideHash ? (baseUrl.split('#')[0] + '#' + overrideHash) : baseUrl;
     $('shareUrlInput').value = url;
     $('shareDesc').textContent = overrideDesc || (playMode === 'p2p' && p2pRoomCode
       ? t('shareDescRoom', { code: p2pRoomCode })
       : (gameState?.puzzleId ? t('shareDescPuzzle') : t('shareDescDefault')));
+
+    const reportBox = $('shareReportBox');
+    const copyReportBtn = $('shareCopyReportBtn');
+    const copyLinkBtn = $('shareCopyLinkBtn');
+    lastShareReport = (opts && opts.includeReport) ? buildBattleReport(url) : '';
+    if (reportBox && copyReportBtn) {
+      if (lastShareReport) {
+        reportBox.textContent = lastShareReport;
+        reportBox.hidden = false;
+        copyReportBtn.hidden = false;
+        copyLinkBtn?.classList.remove('primary');
+      } else {
+        reportBox.hidden = true;
+        copyReportBtn.hidden = true;
+        copyLinkBtn?.classList.add('primary');
+      }
+    }
+
     const qrBox = $('shareQrBox');
     qrBox.replaceChildren();
     if (typeof window.QrEncode === 'function') {
@@ -1682,7 +1752,7 @@
     };
 
     $('shareBtn').onclick = () => openShareDialog();
-    $('resultShareBtn').onclick = () => openShareDialog();
+    $('resultShareBtn').onclick = () => openShareDialog(null, null, { includeReport: true });
     $('help').onclick = () => $('helpDialog').showModal();
     $('close').onclick = () => $('helpDialog').close();
 
@@ -1707,9 +1777,7 @@
     };
     $('clearSelBtn').onclick = () => { selectedCards.clear(); renderHand(); };
 
-    $('undoBtn').onclick = handleUndo;
-    $('redoBtn').onclick = handleRedo;
-    $('evalToggleBtn').onclick = () => {
+    const toggleEval = () => {
       if (!isEvalAllowed()) return;
       prefs.evalOn = !prefs.evalOn;
       savePrefs();
@@ -1719,17 +1787,55 @@
       renderHand();
       renderCenter();
     };
-    $('newRoundBtn').onclick = () => startNewRound();
+    const handleNewRoundClick = () => {
+      const inProgress = gameState && gameState.phase === 'playing' && gameState.history.length > 0;
+      if (inProgress) {
+        requestTwoStepConfirm('newRound', ['newRoundBtn', 'mNewBtn'], 'confirmNewRound', () => startNewRound());
+      } else {
+        clearConfirm('newRound', ['newRoundBtn', 'mNewBtn']);
+        startNewRound();
+      }
+    };
+    const openModeDialog = () => {
+      syncRuleInputsFromState(rules);
+      renderSeatConfigUI();
+      $('assistPolicySelect').value = assistPolicy;
+      if ($('assistPolicyRow')) $('assistPolicyRow').hidden = playMode === 'solo';
+      $('p2pLobbyBox').hidden = playMode !== 'p2p';
+      document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === playMode));
+      $('modeDialog').showModal();
+    };
+
+    $('undoBtn').onclick = handleUndo;
+    $('redoBtn').onclick = handleRedo;
+    $('evalToggleBtn').onclick = toggleEval;
+    $('newRoundBtn').onclick = handleNewRoundClick;
+    if ($('mUndoBtn')) $('mUndoBtn').onclick = handleUndo;
+    if ($('mEvalBtn')) $('mEvalBtn').onclick = toggleEval;
+    if ($('mNewBtn')) $('mNewBtn').onclick = handleNewRoundClick;
+    if ($('mModeBtn')) $('mModeBtn').onclick = openModeDialog;
+
     $('resultNextBtn').onclick = () => startNewRound();
     $('resultReplayBtn').onclick = () => { reviewOverlayHidden = true; renderResultOverlay(); };
+    if ($('reviewShowResultBtn')) $('reviewShowResultBtn').onclick = () => { reviewOverlayHidden = false; renderResultOverlay(); };
+    if ($('reviewNextBtn')) $('reviewNextBtn').onclick = () => startNewRound();
 
     $('resetScoreBtn').onclick = () => {
-      if (isMultiScoreMode()) { prefs.multiScores = [0, 0, 0, 0]; prefs.multiRounds = 0; }
-      else { prefs.soloScores = [0, 0, 0, 0]; prefs.soloRounds = 0; }
-      savePrefs();
-      renderScoreboard();
-      renderSeats();
-      showToast(t('scoreResetDone'));
+      const totals = currentTotals();
+      const hasScores = totals.some(v => v !== 0);
+      const doReset = () => {
+        if (isMultiScoreMode()) { prefs.multiScores = [0, 0, 0, 0]; prefs.multiRounds = 0; }
+        else { prefs.soloScores = [0, 0, 0, 0]; prefs.soloRounds = 0; }
+        savePrefs();
+        renderScoreboard();
+        renderSeats();
+        showToast(t('scoreResetDone'));
+      };
+      if (hasScores) {
+        requestTwoStepConfirm('resetScores', ['resetScoreBtn'], 'confirmResetScores', doReset);
+      } else {
+        doReset();
+      }
     };
 
     $('puzzleHintBtn').onclick = () => {
@@ -1786,19 +1892,13 @@
     };
 
     // Mode dialog
-    $('modeBtn').onclick = () => {
-      syncRuleInputsFromState(rules);
-      renderSeatConfigUI();
-      $('assistPolicySelect').value = assistPolicy;
-      $('p2pLobbyBox').hidden = playMode !== 'p2p';
-      document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === playMode));
-      $('modeDialog').showModal();
-    };
+    $('modeBtn').onclick = openModeDialog;
     document.querySelectorAll('#modeSegRow .seg-btn').forEach(b => {
       b.onclick = () => {
         const m = b.dataset.mode;
         document.querySelectorAll('#modeSegRow .seg-btn').forEach(x => x.classList.toggle('active', x === b));
         $('p2pLobbyBox').hidden = m !== 'p2p';
+        if ($('assistPolicyRow')) $('assistPolicyRow').hidden = m === 'solo';
         if (m === 'local') {
           seatTypes = ['human', 'human', 'ai', 'ai'];
           renderSeatConfigUI();
@@ -1840,6 +1940,12 @@
       if (code.length !== 4) { showToast('Enter 4-char room code'); return; }
       startP2PRoom({ isHost: false, roomCode: code, role: 'spectator' });
     };
+    if ($('p2pInviteBtn')) {
+      $('p2pInviteBtn').onclick = () => {
+        $('modeDialog').close();
+        openShareDialog();
+      };
+    }
     $('leaveToAiBtn').onclick = () => {
       if (transport) { transport.leaveVoluntarily(); transport = null; }
       cleanup({ closeTransport: true });
@@ -1857,16 +1963,16 @@
       renderAll();
     };
 
-    // Appearance controls (both in Mode and Help dialogs)
-    for (const id of ['feltSelect', 'helpFeltSelect']) {
-      $(id).onchange = e => {
+    // Appearance controls (in Help dialog)
+    if ($('helpFeltSelect')) {
+      $('helpFeltSelect').onchange = e => {
         prefs.felt = e.target.value;
         savePrefs();
         applyAppearance();
       };
     }
-    for (const id of ['fourColorToggle', 'helpFourColor']) {
-      $(id).onchange = e => {
+    if ($('helpFourColor')) {
+      $('helpFourColor').onchange = e => {
         prefs.fourColor = e.target.checked;
         savePrefs();
         applyAppearance();
@@ -1922,11 +2028,15 @@
     };
 
     // Share actions
+    if ($('shareCopyReportBtn')) $('shareCopyReportBtn').onclick = () => copyText(lastShareReport || $('shareUrlInput').value);
     $('shareCopyLinkBtn').onclick = () => copyText($('shareUrlInput').value);
     $('shareCopyRecordBtn').onclick = () => copyText(gameState ? Core.exportRecord(gameState, { includeHands: true }) : '');
     $('shareNativeBtn').onclick = () => {
       if (navigator.share) {
-        navigator.share({ title: t('appTitle'), url: $('shareUrlInput').value }).catch(() => {});
+        const shareData = lastShareReport
+          ? { title: t('appTitle'), text: lastShareReport, url: $('shareUrlInput').value }
+          : { title: t('appTitle'), url: $('shareUrlInput').value };
+        navigator.share(shareData).catch(() => {});
       }
     };
 
@@ -1942,12 +2052,43 @@
       renderAll();
     };
 
-    // Keyboard shortcuts: Esc closes modals, ? opens Help (never override Ctrl+S)
+    // Keyboard shortcuts: ? Help, Enter Play, P Pass, H Hint, S Sort, Ctrl/Cmd+Z Undo, Ctrl+Y/Shift+Z Forward (never override Ctrl+S)
     document.addEventListener('keydown', e => {
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) return;
+      const anyModalOpen = !!document.querySelector('dialog[open]');
+      if (e.key === '?' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         const hd = $('helpDialog');
         if (!hd.open) hd.showModal();
+        return;
+      }
+      if (anyModalOpen || curtainLocked) return;
+
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if (key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          if (!$('undoBtn').disabled) handleUndo();
+        } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+          e.preventDefault();
+          if (!$('redoBtn').disabled) handleRedo();
+        }
+        return;
+      }
+      if (e.altKey) return;
+
+      if (e.key === 'Enter' && !$('playBtn').disabled) {
+        e.preventDefault();
+        $('playBtn').click();
+      } else if (key === 'p' && !$('passBtn').disabled) {
+        e.preventDefault();
+        $('passBtn').click();
+      } else if (key === 'h' && !$('hintBtn').disabled) {
+        e.preventDefault();
+        $('hintBtn').click();
+      } else if (key === 's') {
+        e.preventDefault();
+        $('sortBtn').click();
       }
     });
   }
